@@ -1,0 +1,6 @@
+{
+  "name": "Next Removals",
+  "description": "Fast, fully insured house removals across Manchester and Greater Manchester. Same day available. Get your free quote from Next Removals today.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
