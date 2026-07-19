@@ -313,7 +313,7 @@ get_header(); ?>
 
           <div class="mt-8 text-xs text-slate-500 font-semibold pl-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans">
             <p>We also collect and deliver furniture on longer distances across the wider North West — Preston, Liverpool, and beyond.</p>
-            <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 whitespace-nowrap cursor-pointer shrink-0">
+            <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 whitespace-nowrap cursor-pointer shrink-0">
               <span>View General Area Maps</span>
               <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>

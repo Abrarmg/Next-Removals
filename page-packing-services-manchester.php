@@ -57,11 +57,11 @@ get_header(); ?>
             </p>
 
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-semibold">
-              Our professional packing service takes all of that off your plate. Next Removals provides full and partial packing services across Manchester and Greater Manchester. We bring everything — the boxes, the bubble wrap, the tape, the paper — and we pack your home properly so nothing gets damaged when we execute your <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">house removals in Manchester</a>.
+              Our professional packing service takes all of that off your plate. Next Removals provides full and partial packing services across Manchester and Greater Manchester. We bring everything — the boxes, the bubble wrap, the tape, the paper — and we pack your home properly so nothing gets damaged when we execute your <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">house removals in Manchester</a>.
             </p>
 
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-sans">
-              Add packing to your removal booking or book it as a standalone service. If you're currently preparing for a move, check out our full list of <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we serve</a>. To keep your mail organized during the move, we also suggest setting up the <a href="https://www.royalmail.com/personal/receiving-mail/redirection" target="_blank" rel="noopener noreferrer" class="text-[#E53935] hover:text-slate-950 underline font-black inline-flex items-center gap-0.5">Royal Mail Change of Address redirection service</a> prior to your moving day.
+              Add packing to your removal booking or book it as a standalone service. If you're currently preparing for a move, check out our full list of <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we serve</a>. To keep your mail organized during the move, we also suggest setting up the <a href="https://www.royalmail.com/personal/receiving-mail/redirection" target="_blank" rel="noopener noreferrer" class="text-[#E53935] hover:text-slate-950 underline font-black inline-flex items-center gap-0.5">Royal Mail Change of Address redirection service</a> prior to your moving day.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center gap-4 pt-4">
@@ -356,7 +356,7 @@ get_header(); ?>
           </div>
 
           <div class="mt-8 pt-6 border-t border-zinc-200 text-left font-sans">
-            <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 transition-colors cursor-pointer">
+            <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 transition-colors cursor-pointer">
               <span>View All Greater Manchester Coverage</span>
               <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
@@ -375,7 +375,7 @@ get_header(); ?>
                 <h3 class="font-sans text-xs font-black uppercase tracking-wider text-slate-955 group-hover:text-[#E53935] transition-colors">House Removals</h3>
                 <p class="text-xs text-slate-500 font-semibold">Full house moves handled from start to finish.</p>
               </div>
-              <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase text-slate-950 group-hover:text-[#E53935]">
+              <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase text-slate-950 group-hover:text-[#E53935]">
                 <span>View Details</span>
                 <i data-lucide="arrow-right" class="h-3 w-3 group-hover:translate-x-1 duration-200 transition-transform"></i>
               </a>
@@ -386,7 +386,7 @@ get_header(); ?>
                 <h3 class="font-sans text-xs font-black uppercase tracking-wider text-slate-950 group-hover:text-[#E53935] transition-colors">Same Day Removals</h3>
                 <p class="text-xs text-slate-500 font-semibold">Urgent or last-minute moves across Manchester.</p>
               </div>
-              <a href="<?php echo esc_url( home_url( '/same-day-removals/' ) ); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase text-slate-955 group-hover:text-[#E53935]">
+              <a href="<?php echo esc_url( home_url( '/same-day-removals-manchester/' ) ); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase text-slate-955 group-hover:text-[#E53935]">
                 <span>View Details</span>
                 <i data-lucide="arrow-right" class="h-3 w-3 group-hover:translate-x-1 duration-200 transition-transform"></i>
               </a>
@@ -397,7 +397,7 @@ get_header(); ?>
                 <h3 class="font-sans text-xs font-black uppercase tracking-wider text-slate-950 group-hover:text-[#E53935] transition-colors">Man & Van</h3>
                 <p class="text-xs text-slate-500 font-semibold">Smaller moves and single-item collections.</p>
               </div>
-              <a href="<?php echo esc_url( home_url( '/man-and-van/' ) ); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase text-slate-950 group-hover:text-[#E53935]">
+              <a href="<?php echo esc_url( home_url( '/man-and-van-manchester/' ) ); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase text-slate-950 group-hover:text-[#E53935]">
                 <span>View Details</span>
                 <i data-lucide="arrow-right" class="h-3 w-3 group-hover:translate-x-1 duration-200 transition-transform"></i>
               </a>

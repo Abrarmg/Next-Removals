@@ -57,7 +57,7 @@
                 <?php else : ?>
                     <!-- Default Beautiful Fallback Menu matching Navigation.tsx -->
                     <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="font-sans text-xs font-black uppercase tracking-widest text-slate-800 hover:text-[#E53935] transition-colors relative py-1.5">Home</a>
-                    <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="font-sans text-xs font-black uppercase tracking-widest text-slate-800 hover:text-[#E53935] transition-colors relative py-1.5">About Us</a>
+                    <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" class="font-sans text-xs font-black uppercase tracking-widest text-slate-800 hover:text-[#E53935] transition-colors relative py-1.5">About Us</a>
                     
                     <!-- Services Dropdown -->
                     <div class="relative group py-1.5">
@@ -66,22 +66,22 @@
                             <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-current stroke-[3] transition-transform duration-200 group-hover:rotate-180"></i>
                         </button>
                         <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 rounded-xl border border-zinc-200 bg-white p-2 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 scale-95 group-hover:scale-100 origin-top z-50">
-                            <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="truck" class="h-4 w-4 stroke-[2.5]"></i>House Removals
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/packing-services/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/packing-services-manchester/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="layers" class="h-4 w-4 stroke-[2.5]"></i>Packing Services
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/commercial-moving/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/commercial-moving-manchester/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="briefcase" class="h-4 w-4 stroke-[2.5]"></i>Commercial Moving
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/furniture-moving/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/furniture-moving-manchester/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="armchair" class="h-4 w-4 stroke-[2.5]"></i>Furniture Moving
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/same-day-removals/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/same-day-removals-manchester/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="zap" class="h-4 w-4 stroke-[2.5] text-[#E53935]"></i>Same Day Removal
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/man-and-van/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/man-and-van-manchester/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="truck" class="h-4 w-4 stroke-[2.5]"></i>Man & Van Manchester
                             </a>
                             <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-zinc-50 text-slate-700 hover:text-slate-900 transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
@@ -97,22 +97,22 @@
                             <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-current stroke-[3] transition-transform duration-200 group-hover:rotate-180"></i>
                         </button>
                         <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 rounded-xl border border-zinc-200 bg-white p-2 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 scale-95 group-hover:scale-100 origin-top z-50">
-                            <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="map-pin" class="h-4 w-4 stroke-[2.5]"></i>All Service Areas
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/removals-salford/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/house-removals-salford/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="map-pin" class="h-4 w-4 stroke-[2.5] text-[#E53935]"></i>Salford Removals
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/removals-stockport/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/house-removals-stockport/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="map-pin" class="h-4 w-4 stroke-[2.5] text-[#E53935]"></i>Stockport Removals
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/removals-altrincham/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/house-removals-altrincham/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="map-pin" class="h-4 w-4 stroke-[2.5] text-[#E53935]"></i>Altrincham Removals
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/removals-bolton/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/house-removals-bolton/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="map-pin" class="h-4 w-4 stroke-[2.5] text-[#E53935]"></i>Bolton Removals
                             </a>
-                            <a href="<?php echo esc_url( home_url( '/removals-oldham/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                            <a href="<?php echo esc_url( home_url( '/house-removals-oldham/' ) ); ?>" class="w-full text-left rounded-lg p-2.5 hover:bg-red-50 text-slate-800 hover:text-[#E53935] transition-colors text-xs font-black uppercase tracking-wider flex items-center gap-2">
                                 <i data-lucide="map-pin" class="h-4 w-4 stroke-[2.5] text-[#E53935]"></i>Oldham Removals
                             </a>
                         </div>
@@ -164,28 +164,28 @@
                 ?>
             <?php else : ?>
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="w-full text-left font-sans text-sm font-black text-slate-900 hover:text-[#E53935] py-2.5 border-b border-zinc-100 uppercase tracking-wider">Home</a>
-                <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="w-full text-left font-sans text-sm font-black text-slate-900 hover:text-[#E53935] py-2.5 border-b border-zinc-100 uppercase tracking-wider">About Us</a>
+                <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" class="w-full text-left font-sans text-sm font-black text-slate-900 hover:text-[#E53935] py-2.5 border-b border-zinc-100 uppercase tracking-wider">About Us</a>
                 
                 <!-- Services Mob -->
                 <div class="border-b border-zinc-100 pb-2.5">
                     <div class="w-full text-left font-sans text-sm font-black text-slate-900 py-2.5 uppercase tracking-wider">Our Services</div>
                     <div class="pl-4 flex flex-col gap-2">
-                        <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>House Removals
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/packing-services/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/packing-services-manchester/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Packing Services
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/commercial-moving/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/commercial-moving-manchester/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Commercial Moving
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/furniture-moving/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/furniture-moving-manchester/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Furniture Moving
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/same-day-removals/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/same-day-removals-manchester/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Same Day Removal
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/man-and-van/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/man-and-van-manchester/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Man & Van Manchester
                         </a>
                     </div>
@@ -195,22 +195,22 @@
                 <div class="border-b border-zinc-100 pb-2.5">
                     <div class="w-full text-left font-sans text-sm font-black text-slate-900 py-2.5 uppercase tracking-wider">Service Areas</div>
                     <div class="pl-4 flex flex-col gap-2">
-                        <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>All Service Areas
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/removals-salford/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/house-removals-salford/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Salford Removals
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/removals-stockport/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/house-removals-stockport/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Stockport Removals
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/removals-altrincham/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/house-removals-altrincham/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Altrincham Removals
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/removals-bolton/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/house-removals-bolton/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Bolton Removals
                         </a>
-                        <a href="<?php echo esc_url( home_url( '/removals-oldham/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
+                        <a href="<?php echo esc_url( home_url( '/house-removals-oldham/' ) ); ?>" class="w-full text-left font-sans text-xs font-black py-1.5 uppercase tracking-wider flex items-center gap-1.5 text-slate-500 hover:text-[#E53935]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#E53935]"></span>Oldham Removals
                         </a>
                     </div>

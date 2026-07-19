@@ -48,7 +48,7 @@ $image_sec2        = isset($args['image_sec2']) ? $args['image_sec2'] : 'https:/
             Home
           </a>
           <span>/</span>
-          <a href="<?php echo esc_url(home_url('/areas-covered/')); ?>" class="hover:text-[#E53935] transition-colors">
+          <a href="<?php echo esc_url(home_url('/service-areas/')); ?>" class="hover:text-[#E53935] transition-colors">
             Service Areas
           </a>
           <span>/</span>

@@ -36,7 +36,7 @@ get_header(); ?>
                         'icon' => 'home',
                         'image' => 'https://i.ibb.co/qF3b2Qwk/12404.jpg',
                         'desc' => 'Complete home relocations with expert packing options, heavy-duty protective covers, and dynamic route coordination. Fully insured and reliable.',
-                        'link' => home_url('/house-removals/')
+                        'link' => home_url('/house-removals-manchester/')
                     ),
                     array(
                         'id' => 'packing-services',
@@ -44,7 +44,7 @@ get_header(); ?>
                         'icon' => 'package',
                         'image' => 'https://i.ibb.co/sd1qywtN/18194.jpg',
                         'desc' => 'Professional full-home packing or delicate fragile-only packing. We supply double-walled cartons, bubble wrap, and built-in wardrobe hanging rails.',
-                        'link' => home_url('/packing-services/')
+                        'link' => home_url('/packing-services-manchester/')
                     ),
                     array(
                         'id' => 'commercial-moving',
@@ -52,7 +52,7 @@ get_header(); ?>
                         'icon' => 'briefcase',
                         'image' => 'https://i.ibb.co/Y75bs8gx/66036.jpg',
                         'desc' => 'Tailored business and office relocations scheduled overnight or over weekends to guarantee zero business downtime. Includes secure server crates.',
-                        'link' => home_url('/commercial-moving/')
+                        'link' => home_url('/commercial-moving-manchester/')
                     ),
                     array(
                         'id' => 'furniture-moving',
@@ -60,7 +60,7 @@ get_header(); ?>
                         'icon' => 'armchair',
                         'image' => 'https://i.ibb.co/qF3b2Qwk/12404.jpg',
                         'desc' => 'Specialist transport for pianos, heavy artwork, sofas, and wardrobes. Includes structural dismantling and reassembly with specialized tooling.',
-                        'link' => home_url('/furniture-moving/')
+                        'link' => home_url('/furniture-moving-manchester/')
                     ),
                     array(
                         'id' => 'same-day-removals',
@@ -68,7 +68,7 @@ get_header(); ?>
                         'icon' => 'zap',
                         'image' => 'https://i.ibb.co/RVLgMGn/23769.jpg',
                         'desc' => 'Rapid response, short-notice, and emergency relocation slots. Dedicated crews and vans standing by for direct immediate dispatch in Manchester.',
-                        'link' => home_url('/same-day-removals/')
+                        'link' => home_url('/same-day-removals-manchester/')
                     ),
                     array(
                         'id' => 'man-and-van',
@@ -76,7 +76,7 @@ get_header(); ?>
                         'icon' => 'truck',
                         'image' => 'https://i.ibb.co/vCxFqRKf/image.png',
                         'desc' => 'Affordable and flexible moving vans for smaller flats, student relocations, single item pickups, and commercial freight distribution networks.',
-                        'link' => home_url('/man-and-van/')
+                        'link' => home_url('/man-and-van-manchester/')
                     )
                 );
                 foreach ($services as $srv) : ?>

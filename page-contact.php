@@ -92,7 +92,7 @@ get_header(); ?>
                         <p class="text-xs text-slate-655 font-semibold leading-relaxed m-0">
                             Our central depot is located strategically in Manchester, enabling rapid transit to Altrincham, Salford, Stockport, Bolton, Oldham, Bury, and all surrounding areas.
                         </p>
-                        <a href="<?php echo esc_url(home_url('/areas-covered/')); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#E53935] hover:text-[#c62828] transition-colors">
+                        <a href="<?php echo esc_url(home_url('/service-areas/')); ?>" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#E53935] hover:text-[#c62828] transition-colors">
                             View Greater Manchester Coverage Network <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
                         </a>
                     </div>

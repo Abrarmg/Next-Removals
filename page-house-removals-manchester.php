@@ -57,11 +57,11 @@ get_header(); ?>
             </p>
 
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Next Removals is a local house removal company based in Manchester. We carry out <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">house removals in Manchester</a> every day — from one-bed city centre flats to large five-bedroom family homes. If you need assistance with packing your items securely, we also offer a <a href="<?php echo esc_url( home_url( '/packing-services/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">professional packing service Manchester</a> to protect your fragile belongings. Our team is fully insured, arrives on time, and treats your belongings with absolute care.
+              Next Removals is a local house removal company based in Manchester. We carry out <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">house removals in Manchester</a> every day — from one-bed city centre flats to large five-bedroom family homes. If you need assistance with packing your items securely, we also offer a <a href="<?php echo esc_url( home_url( '/packing-services-manchester/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">professional packing service Manchester</a> to protect your fragile belongings. Our team is fully insured, arrives on time, and treats your belongings with absolute care.
             </p>
 
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-              If you're looking for a reliable house removal company in Manchester, check out our full list of <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we serve</a> across Greater Manchester. Each move is customized based on your location and requirements. You can also view official <a href="https://www.gov.uk/apply-parking-bay-suspension" target="_blank" rel="noopener noreferrer" class="text-[#E53935] hover:text-slate-950 underline font-black inline-flex items-center gap-0.5">GOV.UK guidance on applying for parking bay suspension</a> to prepare for the arrival of our removals vans.
+              If you're looking for a reliable house removal company in Manchester, check out our full list of <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we serve</a> across Greater Manchester. Each move is customized based on your location and requirements. You can also view official <a href="https://www.gov.uk/apply-parking-bay-suspension" target="_blank" rel="noopener noreferrer" class="text-[#E53935] hover:text-slate-950 underline font-black inline-flex items-center gap-0.5">GOV.UK guidance on applying for parking bay suspension</a> to prepare for the arrival of our removals vans.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center gap-4 pt-4">
@@ -163,7 +163,7 @@ get_header(); ?>
                 Want us to pack everything for you? We also offer packing as an add-on. Our team packs properly — wrapped, padded, and labelled carefully.
               </p>
             </div>
-            <a href="<?php echo esc_url( home_url( '/packing-services/' ) ); ?>" class="text-[#E53935] hover:text-red-700 text-xs font-black uppercase tracking-widest flex items-center gap-1.5 shrink-0 select-none cursor-pointer">
+            <a href="<?php echo esc_url( home_url( '/packing-services-manchester/' ) ); ?>" class="text-[#E53935] hover:text-red-700 text-xs font-black uppercase tracking-widest flex items-center gap-1.5 shrink-0 select-none cursor-pointer">
               <span>Explore Packing Services</span>
               <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
@@ -359,7 +359,7 @@ get_header(); ?>
             <p class="text-xs text-slate-600 font-semibold leading-relaxed">
               We also cover Preston, Liverpool, and offer long-distance moves across the UK.
             </p>
-            <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="rounded-full bg-slate-955 hover:bg-zinc-800 text-white text-[10px] font-black uppercase tracking-wider px-4 py-2.5 transition-colors cursor-pointer whitespace-nowrap select-none">
+            <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="rounded-full bg-slate-955 hover:bg-zinc-800 text-white text-[10px] font-black uppercase tracking-wider px-4 py-2.5 transition-colors cursor-pointer whitespace-nowrap select-none">
               Verify Your Area Code
             </a>
           </div>
@@ -377,7 +377,7 @@ get_header(); ?>
                 <h3 class="font-sans text-xs sm:text-sm font-black text-slate-950 uppercase tracking-tight group-hover:text-[#E53935] transition-colors">Packing Services</h3>
                 <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-relaxed">We pack your home so you don't have to.</p>
               </div>
-              <a href="<?php echo esc_url( home_url( '/packing-services/' ) ); ?>" class="text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 flex items-center gap-1.5 mt-4 select-none cursor-pointer">
+              <a href="<?php echo esc_url( home_url( '/packing-services-manchester/' ) ); ?>" class="text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 flex items-center gap-1.5 mt-4 select-none cursor-pointer">
                 <span>Request Quote</span>
                 <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
               </a>
@@ -388,7 +388,7 @@ get_header(); ?>
                 <h3 class="font-sans text-xs sm:text-sm font-black text-slate-950 uppercase tracking-tight group-hover:text-[#E53935] transition-colors">Same Day Removals</h3>
                 <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-relaxed">Urgent or last-minute moves across Manchester.</p>
               </div>
-              <a href="<?php echo esc_url( home_url( '/same-day-removals/' ) ); ?>" class="text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 flex items-center gap-1.5 mt-4 select-none cursor-pointer">
+              <a href="<?php echo esc_url( home_url( '/same-day-removals-manchester/' ) ); ?>" class="text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 flex items-center gap-1.5 mt-4 select-none cursor-pointer">
                 <span>Request Quote</span>
                 <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
               </a>
@@ -399,7 +399,7 @@ get_header(); ?>
                 <h3 class="font-sans text-xs sm:text-sm font-black text-slate-950 uppercase tracking-tight group-hover:text-[#E53935] transition-colors">Man & Van</h3>
                 <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-relaxed">Smaller moves and single-item collections.</p>
               </div>
-              <a href="<?php echo esc_url( home_url( '/man-and-van/' ) ); ?>" class="text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 flex items-center gap-1.5 mt-4 select-none cursor-pointer">
+              <a href="<?php echo esc_url( home_url( '/man-and-van-manchester/' ) ); ?>" class="text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 flex items-center gap-1.5 mt-4 select-none cursor-pointer">
                 <span>Request Quote</span>
                 <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
               </a>

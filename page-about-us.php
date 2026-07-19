@@ -278,7 +278,7 @@ get_header(); ?>
               </p>
             </div>
             
-            <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-955 text-white hover:bg-zinc-800 transition-colors text-xs font-black uppercase tracking-widest shrink-0 w-fit cursor-pointer">
+            <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-955 text-white hover:bg-zinc-800 transition-colors text-xs font-black uppercase tracking-widest shrink-0 w-fit cursor-pointer">
               <span>View Interactive Map</span>
               <i data-lucide="arrow-right" class="h-4 w-4 text-[#E53935]"></i>
             </a>

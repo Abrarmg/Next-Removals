@@ -55,7 +55,7 @@ get_header(); ?>
             </p>
 
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-semibold">
-              Next Removals provides commercial moving and office relocation services across Manchester and Greater Manchester. We work around your business hours, move over weekends where needed, and get your office operational in its new space as quickly as possible. To make sure all your delicate equipment and archives are secure, you can combine this with our <a href="<?php echo esc_url( home_url( '/packing-services/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">professional packing service Manchester</a>. If you're relocating a corporate outpost across Greater Manchester boroughs, check our active <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we cover</a>.
+              Next Removals provides commercial moving and office relocation services across Manchester and Greater Manchester. We work around your business hours, move over weekends where needed, and get your office operational in its new space as quickly as possible. To make sure all your delicate equipment and archives are secure, you can combine this with our <a href="<?php echo esc_url( home_url( '/packing-services-manchester/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">professional packing service Manchester</a>. If you're relocating a corporate outpost across Greater Manchester boroughs, check our active <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we cover</a>.
             </p>
 
             <p class="text-slate-600 text-sm leading-relaxed font-sans">
@@ -260,7 +260,7 @@ get_header(); ?>
 
           <div class="mt-8 text-xs text-slate-500 font-semibold pl-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans">
             <p>We also handle commercial moves across the wider North West — Preston, Liverpool, Leeds, and beyond.</p>
-            <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 whitespace-nowrap cursor-pointer shrink-0">
+            <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#E53935] hover:text-red-700 whitespace-nowrap cursor-pointer shrink-0">
               <span>View General Area Coverage Maps</span>
               <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>

@@ -367,7 +367,7 @@ get_header(); ?>
                             <p class="text-slate-600 text-sm leading-relaxed font-semibold">Full house moves handled from start to finish with comprehensive planning.</p>
                         </div>
                         <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                            <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-950 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
+                            <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
                                 <span>Learn More</span>
                                 <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1 text-[#E53935]"></i>
                             </a>
@@ -395,7 +395,7 @@ get_header(); ?>
                             <p class="text-slate-600 text-sm leading-relaxed font-semibold">Professional packing so nothing gets damaged in transit using premium supplies.</p>
                         </div>
                         <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                            <a href="<?php echo esc_url( home_url( '/packing-services/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
+                            <a href="<?php echo esc_url( home_url( '/packing-services-manchester/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
                                 <span>Learn More</span>
                                 <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1 text-[#E53935]"></i>
                             </a>
@@ -423,7 +423,7 @@ get_header(); ?>
                             <p class="text-slate-600 text-sm leading-relaxed font-semibold">Office and business relocations executed efficiently with minimal operational downtime.</p>
                         </div>
                         <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                            <a href="<?php echo esc_url( home_url( '/commercial-moving/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
+                            <a href="<?php echo esc_url( home_url( '/commercial-moving-manchester/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
                                 <span>Learn More</span>
                                 <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1 text-[#E53935]"></i>
                             </a>
@@ -451,7 +451,7 @@ get_header(); ?>
                             <p class="text-slate-600 text-sm leading-relaxed font-semibold">Single items, delicate objects, or entire rooms, handled with extreme care.</p>
                         </div>
                         <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                            <a href="<?php echo esc_url( home_url( '/furniture-moving/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
+                            <a href="<?php echo esc_url( home_url( '/furniture-moving-manchester/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
                                 <span>Learn More</span>
                                 <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1 text-[#E53935]"></i>
                             </a>
@@ -479,7 +479,7 @@ get_header(); ?>
                             <p class="text-slate-600 text-sm leading-relaxed font-semibold">Urgent move? We offer rapid response same day removals across Manchester.</p>
                         </div>
                         <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                            <a href="<?php echo esc_url( home_url( '/same-day-removals/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
+                            <a href="<?php echo esc_url( home_url( '/same-day-removals-manchester/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
                                 <span>Learn More</span>
                                 <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1 text-[#E53935]"></i>
                             </a>
@@ -507,7 +507,7 @@ get_header(); ?>
                             <p class="text-slate-600 text-sm leading-relaxed font-semibold">Cost-effective option for smaller home relocations or single items delivery.</p>
                         </div>
                         <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                            <a href="<?php echo esc_url( home_url( '/man-and-van/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
+                            <a href="<?php echo esc_url( home_url( '/man-and-van-manchester/' ) ); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-955 hover:text-[#E53935] transition-colors duration-200 cursor-pointer">
                                 <span>Learn More</span>
                                 <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1 text-[#E53935]"></i>
                             </a>
@@ -629,7 +629,7 @@ get_header(); ?>
                 <!-- Link to areas-we-cover -->
                 <div class="pt-4">
                     <a
-                        href="<?php echo esc_url( home_url( '/areas-we-cover/' ) ); ?>"
+                        href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>"
                         class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#E53935] hover:text-[#E53935] transition-colors cursor-pointer"
                     >
                         <span>View all areas we serve</span>

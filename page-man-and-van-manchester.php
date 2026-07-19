@@ -52,10 +52,10 @@ get_header(); ?>
               Affordable, Fully Insured Moving Service
             </h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-semibold">
-              Not every move needs a massive team or multi-truck coordination. If you're relocating just a few rooms, clearing a flat, collecting a bulky Facebook Marketplace purchase, or moving student accommodation, a man and van is the smarter, simpler option compared to scheduling full-scale <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">house removals in Manchester</a>.
+              Not every move needs a massive team or multi-truck coordination. If you're relocating just a few rooms, clearing a flat, collecting a bulky Facebook Marketplace purchase, or moving student accommodation, a man and van is the smarter, simpler option compared to scheduling full-scale <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">house removals in Manchester</a>.
             </p>
             <p class="text-slate-500 text-xs sm:text-sm leading-relaxed font-sans">
-              Next Removals provides a top-tier driver with a clean, secured transit vehicle across Greater Manchester. If you need help with short-notice situations, we can deploy immediate transport for <a href="<?php echo esc_url( home_url( '/same-day-removals/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">same day removals in Salford</a> and surrounding areas. To plan a move anywhere across the North West, consult our complete list of <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we cover</a>. If you've recently moved or are preparing for transit day, we also suggest reviewing the official <a href="https://www.gov.uk/change-address-driving-licence" target="_blank" rel="noopener noreferrer" class="text-[#E53935] hover:text-slate-950 underline font-black inline-flex items-center gap-0.5">GOV.UK guide to changing your driving licence address</a> online.
+              Next Removals provides a top-tier driver with a clean, secured transit vehicle across Greater Manchester. If you need help with short-notice situations, we can deploy immediate transport for <a href="<?php echo esc_url( home_url( '/same-day-removals-manchester/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">same day removals in Salford</a> and surrounding areas. To plan a move anywhere across the North West, consult our complete list of <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="text-[#E53935] hover:text-slate-950 underline font-black inline">areas we cover</a>. If you've recently moved or are preparing for transit day, we also suggest reviewing the official <a href="https://www.gov.uk/change-address-driving-licence" target="_blank" rel="noopener noreferrer" class="text-[#E53935] hover:text-slate-950 underline font-black inline-flex items-center gap-0.5">GOV.UK guide to changing your driving licence address</a> online.
             </p>
 
             <div class="p-4 bg-red-50/60 border border-red-100 rounded-2xl flex items-center gap-3 max-w-xl text-xs font-semibold text-slate-800">
@@ -358,7 +358,7 @@ get_header(); ?>
               </div>
 
               <div class="mt-8 pt-6 border-t border-zinc-150">
-                <a href="<?php echo esc_url( home_url( '/house-removals/' ) ); ?>" class="w-full block rounded-full py-3 bg-slate-950 text-white text-xs font-black uppercase tracking-widest text-center hover:bg-slate-800 transition-all cursor-pointer">
+                <a href="<?php echo esc_url( home_url( '/house-removals-manchester/' ) ); ?>" class="w-full block rounded-full py-3 bg-slate-955 text-white text-xs font-black uppercase tracking-widest text-center hover:bg-slate-800 transition-all cursor-pointer">
                   View House Removals Page
                 </a>
               </div>
@@ -534,7 +534,7 @@ get_header(); ?>
                 We routinely support longer cross-country drops from Manchester down to London, Birmingham, Liverpool, Leeds, and beyond.
               </p>
 
-              <a href="<?php echo esc_url( home_url( '/areas-covered/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-black uppercase text-[#E53935] hover:text-red-700 tracking-widest transition-all cursor-pointer pt-2 group">
+              <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-black uppercase text-[#E53935] hover:text-red-700 tracking-widest transition-all cursor-pointer pt-2 group">
                 <span>View Interactive Coverage Map</span>
                 <i data-lucide="arrow-right" class="h-4 w-4 transform group-hover:translate-x-1.5 duration-200"></i>
               </a>

@@ -171,3 +171,42 @@ function next_removals_submit_quote_handler() {
 add_action( 'wp_ajax_next_removals_submit_quote', 'next_removals_submit_quote_handler' );
 add_action( 'wp_ajax_nopriv_next_removals_submit_quote', 'next_removals_submit_quote_handler' );
 
+/**
+ * 301 Redirects for legacy and short-form URLs to canonical URLs
+ */
+function next_removals_custom_redirects() {
+    $request_uri = $_SERVER['REQUEST_URI'];
+    $path = parse_url($request_uri, PHP_URL_PATH);
+    if (!$path) return;
+    
+    // Normalize path with leading and trailing slashes
+    $path = '/' . trim($path, '/') . '/';
+    if ($path === '//') {
+        $path = '/';
+    }
+
+    $redirects = array(
+        '/removals-stockport/'  => '/house-removals-stockport/',
+        '/removals-salford/'    => '/house-removals-salford/',
+        '/removals-bolton/'     => '/house-removals-bolton/',
+        '/removals-oldham/'     => '/house-removals-oldham/',
+        '/removals-altrincham/'  => '/house-removals-altrincham/',
+        '/about/'               => '/about-us/',
+        '/areas-covered/'       => '/service-areas/',
+        '/areas-we-cover/'      => '/service-areas/',
+        '/house-removals/'      => '/house-removals-manchester/',
+        '/packing-services/'    => '/packing-services-manchester/',
+        '/commercial-moving/'   => '/commercial-moving-manchester/',
+        '/furniture-moving/'    => '/furniture-moving-manchester/',
+        '/same-day-removals/'   => '/same-day-removals-manchester/',
+        '/man-and-van/'         => '/man-and-van-manchester/',
+    );
+
+    if (isset($redirects[$path])) {
+        wp_redirect(home_url($redirects[$path]), 301);
+        exit;
+    }
+}
+add_action('template_redirect', 'next_removals_custom_redirects');
+
+
