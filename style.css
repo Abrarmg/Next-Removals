@@ -1,0 +1,518 @@
+/*
+Theme Name: Next Removals
+Theme URI: https://nextremovals.com/
+Description: Custom WordPress Theme converted from React for Next Removals.
+Version: 1.0.5
+Author: Antigravity
+Author URI: https://github.com/Abrarmg/Next-Removals.git
+Text Domain: next-removals
+*/
+
+/* ==========================================================================
+   WordPress Navigation Submenu & Mega-Menu Styles
+   ========================================================================== */
+
+/* Top level menu alignment when wp_nav_menu is active */
+.hidden.lg\:flex.items-center.gap-7 > ul {
+    display: flex;
+    align-items: center;
+    gap: 28px; /* gap-7 = 1.75rem = 28px */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base item configuration */
+.menu-item {
+    position: relative;
+}
+
+.menu-item-has-children {
+    position: relative;
+}
+
+/* Ensure the parent link is aligned and accommodates chevron */
+.menu-item-has-children > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Down chevron indicator for dropdown parents */
+.menu-item-has-children > a::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    margin-left: 6px;
+    flex-shrink: 0;
+    margin-top: -2px;
+}
+
+.menu-item-has-children:hover > a::after {
+    transform: rotate(-135deg);
+    margin-top: 2px;
+}
+
+/* Submenu container styling - base */
+.menu-item-has-children .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, 10px) scale(0.95);
+    background: #ffffff;
+    border: 1px solid #e2e8f0; /* border-slate-200 */
+    border-radius: 16px; /* rounded-2xl */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    transform-origin: top center;
+    z-index: 9999;
+    list-style: none;
+    margin: 0;
+    display: flex;
+}
+
+/* Hover triggers to show submenu */
+.menu-item-has-children:hover > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 10px) scale(1);
+}
+
+/* CASE 1: Standard vertical dropdown (no nested submenus) */
+.menu-item-has-children > .sub-menu:not(:has(.sub-menu)) {
+    flex-direction: column;
+    width: 220px;
+    padding: 8px;
+    gap: 4px;
+}
+
+.menu-item-has-children > .sub-menu:not(:has(.sub-menu)) li a {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #1e293b !important;
+    font-size: 11px !important;
+    font-family: var(--font-sans);
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-item-has-children > .sub-menu:not(:has(.sub-menu)) li a:hover {
+    background-color: #fef2f2 !important;
+    color: #E53935 !important;
+}
+
+/* CASE 2: Mega-menu dropdown (contains nested submenus) */
+.menu-item-has-children > .sub-menu:has(.sub-menu) {
+    flex-direction: row;
+    gap: 32px;
+    padding: 24px;
+    width: auto;
+    min-width: 480px;
+}
+
+/* Level 1 items inside Mega-menu act as columns */
+.menu-item-has-children > .sub-menu:has(.sub-menu) > li.menu-item-has-children {
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+}
+
+/* Level 1 column titles */
+.menu-item-has-children > .sub-menu:has(.sub-menu) > li.menu-item-has-children > a {
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    color: #0f172a !important; /* slate-900 */
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    pointer-events: none; /* acts as column header */
+}
+
+/* Prevent double-chevrons in mega menu column headers */
+.menu-item-has-children > .sub-menu:has(.sub-menu) > li.menu-item-has-children > a::after {
+    display: none !important;
+}
+
+/* Level 2 static sub-menu (actual links in the columns) */
+.menu-item-has-children > .sub-menu:has(.sub-menu) > li.menu-item-has-children > .sub-menu {
+    position: static;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: auto;
+}
+
+.menu-item-has-children > .sub-menu:has(.sub-menu) > li.menu-item-has-children > .sub-menu li a {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #475569 !important; /* slate-600 */
+    font-size: 11px !important;
+    font-family: var(--font-sans);
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s ease;
+}
+
+.menu-item-has-children > .sub-menu:has(.sub-menu) > li.menu-item-has-children > .sub-menu li a:hover {
+    color: #E53935 !important;
+    background-color: #fef2f2 !important;
+    padding-left: 14px; /* subtle slide effect */
+}
+
+/* Mobile Styling */
+@media (max-width: 1023px) {
+    .menu-item-has-children .sub-menu {
+        position: static;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: transparent !important;
+        padding-left: 16px !important;
+        margin-top: 4px !important;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .menu-item-has-children .sub-menu li a {
+        font-size: 11px !important;
+        padding: 6px 12px;
+        color: #64748b !important;
+    }
+
+    .menu-item-has-children .sub-menu li a:hover {
+        background-color: transparent !important;
+        color: #E53935 !important;
+    }
+
+    .menu-item-has-children > a::after {
+        display: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   Premium Scroll Reveal & Micro-Animations
+   ========================================================================== */
+
+/* Scroll reveal classes */
+.reveal-fade-up {
+    opacity: 0 !important;
+    transform: translateY(30px) translateZ(0);
+    transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-fade-up.revealed {
+    opacity: 1 !important;
+    transform: translateY(0) translateZ(0);
+}
+
+.reveal-fade-in {
+    opacity: 0 !important;
+    transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity;
+}
+
+.reveal-fade-in.revealed {
+    opacity: 1 !important;
+}
+
+.reveal-zoom-in {
+    opacity: 0 !important;
+    transform: scale(0.95) translateZ(0);
+    transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-zoom-in.revealed {
+    opacity: 1 !important;
+    transform: scale(1) translateZ(0);
+}
+
+/* Stagger animation delay helpers */
+.delay-100 { transition-delay: 100ms !important; }
+.delay-200 { transition-delay: 200ms !important; }
+.delay-300 { transition-delay: 300ms !important; }
+.delay-400 { transition-delay: 400ms !important; }
+.delay-500 { transition-delay: 500ms !important; }
+.delay-600 { transition-delay: 600ms !important; }
+.delay-700 { transition-delay: 700ms !important; }
+
+/* Micro-animations and hover transitions */
+.hover-lift {
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.hover-pulse:hover {
+    animation: microPulse 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes microPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.03); }
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   MOTION DESIGN SYSTEM (Next Removals Premium Suite)
+   ========================================================================== */
+
+:root {
+    --anim-duration: 0.6s;
+    --anim-easing: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Prevent FOAC (Flash of Un-animated Content) */
+@media (prefers-reduced-motion: no-preference) {
+    body.animate-ready .hero-h1,
+    body.animate-ready .hero-subheadline,
+    body.animate-ready .hero-cta-btn,
+    body.animate-ready .scroll-reveal,
+    body.animate-ready .grid-reveal-item,
+    body.animate-ready .pill-reveal-item,
+    body.animate-ready .trust-scale-item {
+        will-change: transform, opacity;
+    }
+
+    /* Initial hidden states */
+    body.animate-ready .hero-h1 {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    body.animate-ready .hero-subheadline {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        transition-delay: 0.15s;
+    }
+    body.animate-ready .hero-cta-btn {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    /* Buttons have different delays */
+    body.animate-ready .hero-cta-btn:nth-child(1) { transition-delay: 0.45s; }
+    body.animate-ready .hero-cta-btn:nth-child(2) { transition-delay: 0.55s; }
+
+    body.animate-ready .scroll-reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity var(--anim-duration) var(--anim-easing), transform var(--anim-duration) var(--anim-easing);
+    }
+
+    body.animate-ready .grid-reveal-item {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+        transition: opacity var(--anim-duration) var(--anim-easing), transform var(--anim-duration) var(--anim-easing);
+    }
+
+    body.animate-ready .trust-scale-item {
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+
+    body.animate-ready .pill-reveal-item {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+
+    /* Activated states */
+    body.animate-ready.hero-animated .hero-h1,
+    body.animate-ready.hero-animated .hero-subheadline,
+    body.animate-ready.hero-animated .hero-cta-btn {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    body.animate-ready .scroll-reveal.revealed {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    body.animate-ready .grid-reveal-item.revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1.0);
+    }
+
+    body.animate-ready .trust-scale-item.revealed {
+        opacity: 1;
+        transform: scale(1.0);
+    }
+
+    body.animate-ready .pill-reveal-item.revealed {
+        opacity: 1;
+        transform: scale(1.0);
+    }
+}
+
+/* 2. Navigation Scroll Transitions */
+.site-header-custom {
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+    body.animate-ready .nav-logo-reveal {
+        opacity: 0;
+        transition: opacity 0.5s ease-out;
+        transition-delay: 0.5s;
+    }
+    body.animate-ready .nav-links-reveal {
+        opacity: 0;
+        transition: opacity 0.5s ease-out;
+        transition-delay: 0.65s;
+    }
+    body.animate-ready.nav-animated .nav-logo-reveal,
+    body.animate-ready.nav-animated .nav-links-reveal {
+        opacity: 1;
+    }
+}
+
+/* Sticky Scrolled navigation styling */
+.site-header-custom.nav-scrolled {
+    position: fixed !important;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(0, 0, 0, 0.05) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08) !important;
+}
+.site-header-custom.nav-scrolled a:not(.quote-trigger-btn),
+.site-header-custom.nav-scrolled button {
+    color: #0f172a !important;
+}
+.site-header-custom.nav-scrolled a:not(.quote-trigger-btn):hover,
+.site-header-custom.nav-scrolled button:hover {
+    color: #E53935 !important;
+}
+
+/* 3. CTA Buttons Hover Interactions */
+/* Primary Accent Green Buttons (#E53935) */
+.bg-\[\#E53935\], 
+button.bg-\[\#E53935\], 
+a.bg-\[\#E53935\],
+.btn-primary-green {
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+.bg-\[\#E53935\]:hover, 
+button.bg-\[\['#E53935'\]\]:hover, 
+button.bg-\[\#E53935\]:hover, 
+a.bg-\[\#E53935\]:hover,
+.btn-primary-green:hover {
+    background-color: #c62828 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(229, 57, 53, 0.35) !important;
+}
+
+/* Outline Ghost Buttons */
+.border-slate-700.text-white,
+.btn-outline-ghost {
+    transition: border-color 0.2s ease, text-decoration 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.border-slate-700.text-white:hover,
+.btn-outline-ghost:hover {
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 4. FAQ Accordion Animations */
+.accordion-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-in-out, opacity 0.35s ease-in-out !important;
+}
+.accordion-content.open {
+    opacity: 1;
+}
+.accordion-trigger svg,
+.accordion-trigger i,
+.faq-accordion-btn svg,
+.faq-accordion-btn i {
+    transition: transform 0.25s ease, color 0.25s ease !important;
+}
+.accordion-trigger.open svg,
+.accordion-trigger.open i,
+.faq-accordion-btn.open svg,
+.faq-accordion-btn.open i {
+    transform: rotate(180deg) !important;
+}
+/* Answer text fade in with delay */
+.accordion-content > p,
+.accordion-content > div {
+    opacity: 0;
+    transition: opacity 0.2s ease !important;
+    transition-delay: 0.2s !important;
+}
+.accordion-content.open > p,
+.accordion-content.open > div {
+    opacity: 1;
+}
+
+/* 5. Reduced Motion Accessibility Mode */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: scroll !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* 6. Responsive Hero Background Image Positioning */
+.hero-bg-img {
+    object-position: right center !important;
+}
+@media (max-width: 1024px) {
+    .hero-bg-img {
+        object-position: 78% center !important;
+    }
+}
+@media (max-width: 640px) {
+    .hero-bg-img {
+        object-position: 72% center !important;
+    }
+}
+
