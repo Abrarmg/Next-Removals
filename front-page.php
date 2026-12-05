@@ -22,7 +22,7 @@ get_header(); ?>
                 <div class="space-y-8 lg:col-span-7">
                     <div class="space-y-4">
                         <h1 class="hero-h1 text-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.08] uppercase">
-                            House Removals<br class="sm:block hidden" />
+                            Removals Company<br class="sm:block hidden" />
                             Manchester<span class="text-[#E53935] inline-block ml-0.5 select-none">.</span>
                         </h1>
                         <div class="h-1.5 w-16 bg-[#E53935]"></div>
