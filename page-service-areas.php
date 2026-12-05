@@ -21,7 +21,7 @@ get_header(); ?>
             <div class="lg:col-span-7 text-left space-y-5">
               <div class="flex items-center gap-1.5 text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest mb-2 bg-red-50 border border-red-100 rounded-full px-3 py-1 w-fit">
                 <i data-lucide="navigation" class="h-4 w-4 stroke-[2.5]"></i>
-                <span>Greater Manchester Coverage Network</span>
+                <p>Greater Manchester Coverage Network</p>
               </div>
               <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight">
                 AREAS WE COVER
@@ -50,7 +50,7 @@ get_header(); ?>
                 <div class="h-9 w-9 rounded-xl bg-red-50 flex items-center justify-center text-[#E53935] mb-3">
                   <i data-lucide="shield-check" class="h-5 w-5"></i>
                 </div>
-                <h3 class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">100% Insured</h3>
+                <p class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">100% Insured</p>
                 <p class="text-[11px] text-slate-500 font-semibold leading-relaxed m-0">Goods in Transit and Public Liability covered on every single route.</p>
               </div>
 
@@ -58,7 +58,7 @@ get_header(); ?>
                 <div class="h-9 w-9 rounded-xl bg-red-50 flex items-center justify-center text-[#E53935] mb-3">
                   <i data-lucide="route" class="h-5 w-5"></i>
                 </div>
-                <h3 class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">Local Experts</h3>
+                <p class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">Local Experts</p>
                 <p class="text-[11px] text-slate-500 font-semibold leading-relaxed m-0">Experienced with complex layouts, city centre lifts, and narrow terraced lanes.</p>
               </div>
 
@@ -66,7 +66,7 @@ get_header(); ?>
                 <div class="h-9 w-9 rounded-xl bg-red-50 flex items-center justify-center text-[#E53935] mb-3">
                   <i data-lucide="clock" class="h-5 w-5"></i>
                 </div>
-                <h3 class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">On-Time Guarantee</h3>
+                <p class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">On-Time Guarantee</p>
                 <p class="text-[11px] text-slate-500 font-semibold leading-relaxed m-0">We track the traffic live and maintain high punctuality across all areas.</p>
               </div>
 
@@ -74,7 +74,7 @@ get_header(); ?>
                 <div class="h-9 w-9 rounded-xl bg-red-50 flex items-center justify-center text-[#E53935] mb-3">
                   <i data-lucide="award" class="h-5 w-5"></i>
                 </div>
-                <h3 class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">No Hidden Fees</h3>
+                <p class="font-sans text-xs font-black text-slate-955 uppercase mb-0.5">No Hidden Fees</p>
                 <p class="text-[11px] text-slate-500 font-semibold leading-relaxed m-0">All logistics rates are fixed and clearly itemized upfront.</p>
               </div>
             </div>
@@ -236,9 +236,9 @@ get_header(); ?>
                 </div>
 
                 <div class="space-y-1">
-                  <h3 class="font-sans text-xl sm:text-2xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight group-hover:text-[#E53935] transition-colors">
+                  <h2 class="font-sans text-xl sm:text-2xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight group-hover:text-[#E53935] transition-colors">
                     <?php echo esc_html($area['heading']); ?>
-                  </h3>
+                  </h2>
                 </div>
 
                 <p class="text-slate-600 text-xs sm:text-sm font-semibold leading-relaxed">
@@ -263,15 +263,15 @@ get_header(); ?>
                 </button>
                 <?php
                 $local_slugs = array(
-                  'Salford' => 'removals-salford',
-                  'Stockport' => 'removals-stockport',
-                  'Altrincham' => 'removals-altrincham',
-                  'Bolton' => 'removals-bolton',
-                  'Oldham' => 'removals-oldham'
+                  'Salford' => 'house-removals-salford',
+                  'Stockport' => 'house-removals-stockport',
+                  'Altrincham' => 'house-removals-altrincham',
+                  'Bolton' => 'house-removals-bolton',
+                  'Oldham' => 'house-removals-oldham'
                 );
                 if (isset($local_slugs[$area['name']])) : ?>
                   <a href="<?php echo esc_url( home_url( '/' . $local_slugs[$area['name']] . '/' ) ); ?>" class="w-full rounded-full bg-white hover:bg-zinc-100 text-slate-955 border border-zinc-300 font-sans text-[10px] font-black uppercase tracking-widest py-2.5 px-6 text-center transition-all flex items-center justify-center gap-1">
-                    <span>Explore <?php echo esc_html($area['name']); ?> Removals Service</span>
+                    <span>House removals in <?php echo esc_html($area['name']); ?></span>
                     <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-[#E53935]"></i>
                   </a>
                 <?php endif; ?>
@@ -286,14 +286,14 @@ get_header(); ?>
             <i data-lucide="info" class="h-6 w-6"></i>
           </div>
           <div class="space-y-1">
-            <h3 class="font-sans text-sm font-black text-slate-955 uppercase m-0">No operating areas match your search</h3>
+            <p class="font-sans text-sm font-black text-slate-955 uppercase m-0">No operating areas match your search</p>
             <p class="text-xs text-slate-500 font-semibold leading-relaxed">We may still be able to coordinate external moves or long-distance logistics. Get in touch with our dispatch office directly.</p>
           </div>
           <div class="flex justify-center gap-3 pt-2">
             <button id="areas-reset-search" class="rounded-full bg-slate-950 hover:bg-slate-800 text-white font-sans text-[10px] font-black uppercase tracking-widest py-2.5 px-6 cursor-pointer">
               Reset Search Filter
             </button>
-            <a href="tel:+447345889207" class="rounded-full border border-zinc-300 hover:bg-zinc-50 text-slate-800 font-sans text-[10px] font-black uppercase tracking-widest py-2.5 px-6 block">
+            <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="rounded-full border border-zinc-300 hover:bg-zinc-50 text-slate-800 font-sans text-[10px] font-black uppercase tracking-widest py-2.5 px-6 block">
               Call Office
             </a>
           </div>
@@ -304,12 +304,12 @@ get_header(); ?>
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,57,53,0.15),transparent_50%)] pointer-events-none animate-pulse"></div>
           
           <div class="max-w-2xl mx-auto relative z-10 space-y-4">
-            <span class="text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest bg-red-500/10 border border-[#E53935]/30 px-3.5 py-1.5 rounded-full inline-block select-none">
+            <p class="text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest bg-red-500/10 border border-[#E53935]/30 px-3.5 py-1.5 rounded-full inline-block select-none">
               SECURE YOUR DEDICATED SLOT TODAY
-            </span>
-            <h3 class="text-display text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight m-0">
+            </p>
+            <h2 class="text-display text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight m-0">
               Moving Anywhere in Manchester?
-            </h3>
+            </h2>
             <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed font-semibold">
               Get an instant, transparent, fixed-price removals estimate within 2 minutes. Our local crews operate round-the-clock, fully equipped with premium packaging, wardrobe boxes, and heavy furniture blankets.
             </p>
@@ -319,7 +319,7 @@ get_header(); ?>
                 <i data-lucide="truck" class="h-4.5 w-4.5"></i>
                 <span>Get Free Quote</span>
               </button>
-              <a href="tel:+447345889207" class="w-full sm:w-auto rounded-full border-2 border-zinc-700 bg-transparent hover:bg-zinc-800 text-white font-sans text-xs font-black uppercase tracking-widest py-3.5 px-8 text-center transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+              <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="w-full sm:w-auto rounded-full border-2 border-zinc-700 bg-transparent hover:bg-zinc-800 text-white font-sans text-xs font-black uppercase tracking-widest py-3.5 px-8 text-center transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
                 <i data-lucide="phone" class="h-4.5 w-4.5 text-[#E53935]"></i>
                 <span>Call Main Dispatch</span>
               </a>
@@ -333,6 +333,7 @@ get_header(); ?>
 
       </div>
     </div>
+    <?php get_template_part( 'partials/quote-form' ); ?>
 </main>
 
 <?php get_footer(); ?>

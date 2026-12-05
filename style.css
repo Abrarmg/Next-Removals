@@ -8,6 +8,12 @@ Author URI: https://github.com/Abrarmg/Next-Removals.git
 Text Domain: next-removals
 */
 
+/*
+ * This file is NOT loaded on its own. `npm run build:css` compiles it into
+ * assets/css/style.css (see assets/css/src/tailwind.css), so the site has one
+ * render-blocking stylesheet. Run the build after editing this file.
+ */
+
 /* ==========================================================================
    WordPress Navigation Submenu & Mega-Menu Styles
    ========================================================================== */
@@ -516,3 +522,232 @@ a.bg-\[\#E53935\]:hover,
     }
 }
 
+
+/* ==========================================================================
+   FAQ (partials/faq.php): native <details>/<summary>
+   ========================================================================== */
+.nr-faq-summary {
+    list-style: none;
+}
+.nr-faq-summary::-webkit-details-marker {
+    display: none;
+}
+.nr-faq-summary:hover {
+    background-color: rgba(248, 250, 252, 0.7);
+}
+.nr-faq-summary:focus-visible {
+    outline: 2px solid #E53935;
+    outline-offset: -2px;
+}
+.nr-faq-chevron {
+    transition: transform 0.2s ease;
+}
+.nr-faq-item[open] > .nr-faq-summary .nr-faq-chevron {
+    transform: rotate(180deg);
+    color: #E53935;
+}
+.nr-faq-answer a {
+    color: #E53935;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+/* Quote form (partials/quote-form.php) */
+#quote-form input:focus,
+#quote-form textarea:focus {
+    border-color: #E53935;
+}
+
+/* Area page intro (templates/area-page.php): editor content */
+.nr-area-prose h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: #020617;
+    margin: 0.5rem 0 0;
+}
+.nr-area-prose p strong:only-child {
+    color: #0f172a;
+}
+/* Links in the editor copy only, not the quote button below it. */
+.nr-area-prose p a {
+    color: #E53935;
+    font-weight: 800;
+    text-decoration: underline;
+}
+.nr-plain-list {
+    list-style: none;
+}
+@media (min-width: 1024px) {
+    .nr-trust-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* Service page body copy (templates/service-page.php): page editor content */
+.nr-service-content h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.15;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #020617;
+    margin: 2.5rem 0 0.75rem;
+}
+.nr-service-content h2:first-child {
+    margin-top: 0;
+}
+.nr-service-content h3 {
+    font-size: 0.95rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #020617;
+    margin: 1.5rem 0 0.25rem;
+}
+.nr-service-content ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+}
+.nr-service-content li + li {
+    margin-top: 0.35rem;
+}
+.nr-service-content a {
+    color: #E53935;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Quote form, 2 steps (partials/quote-form.php, assets/js/quote-form.js)
+   ========================================================================== */
+.nr-quote-form fieldset {
+    border: 0;
+    min-width: 0;
+}
+.nr-qf-hp {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.nr-qf-control {
+    color-scheme: dark;            /* dark native date picker */
+}
+.nr-qf-control:focus,
+.nr-qf-choice:focus-within {
+    border-color: #E53935;
+}
+.nr-qf-control[aria-invalid="true"] {
+    border-color: #ff8a80;
+}
+.nr-qf-error {
+    color: #ff8a80;
+}
+.nr-qf-control:disabled {
+    opacity: 0.45;
+}
+select.nr-qf-control option {
+    background: #020617;
+    color: #fff;
+}
+.nr-qf-choice:has(input:checked) {
+    border-color: #E53935;
+    background: rgba(229, 57, 53, 0.15);
+    color: #fff;
+}
+.nr-qf-choice input,
+#nr-qf-date_flexible {
+    accent-color: #E53935;
+}
+.nr-qf-dot.is-active {
+    background: #E53935;
+}
+.nr-qf-form-error {
+    border: 1px solid #E53935;
+    background: rgba(229, 57, 53, 0.12);
+}
+.nr-qf-submit[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Trust strip, dark variant (homepage hero, above the quote form) */
+.nr-trust-strip--dark {
+    background: rgba(2, 6, 23, 0.82);
+    border: 1px solid #1e293b;
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+    backdrop-filter: blur(4px);
+}
+
+/* ==========================================================================
+   Sticky mobile contact bar (partials/mobile-bar.php), under 768px only
+   ========================================================================== */
+.nr-mobile-bar {
+    display: none;
+}
+@media (max-width: 767.98px) {
+    /* Reserve the bar's space from the first paint: no layout shift when it shows or hides. */
+    body.has-mobile-bar {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+    .nr-mobile-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        z-index: 40;                 /* below the header (50) and below cookie banners */
+        background: #020617;
+        border-top: 1px solid #1e293b;
+        box-shadow: 0 -6px 20px rgba(2, 6, 23, 0.18);
+        transition: transform 0.2s ease, visibility 0.2s ease;
+    }
+    .nr-mobile-bar.is-hidden {
+        transform: translateY(100%);
+        visibility: hidden;          /* also removes it from tab order / screen readers */
+    }
+    .nr-mobile-bar__btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-right: 1px solid #1e293b;
+    }
+    .nr-mobile-bar__btn:last-child {
+        border-right: 0;
+    }
+    .nr-mobile-bar__btn:active {
+        background: #0f172a;
+    }
+    .nr-mobile-bar__btn--quote {
+        background: #E53935;
+    }
+    .nr-mobile-bar__btn--quote:active {
+        background: #c62828;
+    }
+    /* The bar has its own WhatsApp button, so drop the floating bubble on phones. */
+    body.has-mobile-bar #whatsapp-floating-button {
+        display: none !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nr-mobile-bar {
+        transition: none;
+    }
+}

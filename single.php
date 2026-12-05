@@ -93,11 +93,7 @@ get_header(); ?>
                         <?php if ( !$is_checklist_guide && !$is_packing_secrets && has_post_thumbnail() ) : ?>
                             <?php the_post_thumbnail('large', array('class' => 'w-full h-full object-cover')); ?>
                         <?php else : ?>
-                            <img 
-                              src="<?php echo $is_packing_secrets ? 'https://i.ibb.co/vCxFqRKf/image.png' : 'https://i.ibb.co/sd1qywtN/18194.jpg'; ?>" 
-                              alt="Next Removals Manchester featured article cover image"
-                              class="w-full h-full object-cover"
-                            />
+                            <?php echo nr_image( $is_packing_secrets ? 'van-driver' : 'couple-packing', array( 'class' => 'w-full h-full object-cover', 'sizes' => '(min-width: 1024px) 896px, 100vw' ) ); ?>
                         <?php endif; ?>
                     </div>
 
@@ -108,7 +104,7 @@ get_header(); ?>
                             <?php the_content(); ?>
                         <?php elseif ( $is_checklist_guide ) : ?>
                             <!-- Fallback Checklist Guide Details -->
-                            <h3 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight">Preparing for the North West Relocation</h3>
+                            <h2 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight">Preparing for the North West Relocation</h2>
                             <p>
                                 Relocating to a new apartment or a suburban family house is an exciting milestone. However, without a systematic, chronological map of action items, the logistics can rapidly become chaotic. Manchester in particular, with its strict city centre parking slots, double yellow lines, and dense residential zones, requires professional foresight.
                             </p>
@@ -116,7 +112,7 @@ get_header(); ?>
                                 As removals experts with thousands of successful North West moves, we have consolidated our workflow into a high-octane 2-week checklist. Follow this guide to guarantee a flawless, stress-free transition on your big day.
                             </p>
 
-                            <h3 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight mt-8">Week 2: Clearout and Council Permits</h3>
+                            <h2 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight mt-8">Week 2: Clearout and Council Permits</h2>
                             <p>
                                 The absolute secret to keeping moving costs minimal is simple: do not pay to move items you no longer utilize or want. Spend the start of your final fortnight ruthlessly sorting through cupboards, garages, and wardrobes.
                             </p>
@@ -127,9 +123,9 @@ get_header(); ?>
                                 <li>Begin consuming frozen food items and liquids to simplify kitchen packing next week.</li>
                             </ul>
 
-                            <h3 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight mt-8">Week 1: Heavy Packing and Safe Packing Techniques</h3>
+                            <h2 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight mt-8">Week 1: Heavy Packing and Safe Packing Techniques</h2>
                             <p>
-                                Now is the time to acquire premium double-walled cartons (we pack with pristine, high-density Next Removals heavy grade materials). Start with the items you will not need over the final seven days.
+                                Now is the time to acquire premium double-walled cartons (we pack with pristine, high-density <?php echo esc_html( nr_business_name() ); ?> heavy grade materials). Start with the items you will not need over the final seven days.
                             </p>
                             <ul class="list-disc pl-5 space-y-2 text-slate-650 font-semibold">
                                 <li>Do not mix items from different rooms inside a single carton; it slows down the unpacking flow significantly.</li>
@@ -139,7 +135,7 @@ get_header(); ?>
                             </ul>
                         <?php else : ?>
                             <!-- Fallback Packing Secrets Details -->
-                            <h3 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight">Pack Like a Relocations Pro</h3>
+                            <h2 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight">Pack Like a Relocations Pro</h2>
                             <p>
                                 Ask any family what they dread most about moving, and the answer is universally the same: packing. It is tedious, time-consuming, and physically taxing.
                             </p>
@@ -147,7 +143,7 @@ get_header(); ?>
                                 But packing does not have to eat up all your free evenings. By deploying a selection of industrial secrets and smart lifestyle hacks, you can easily double your wrapping output and protect your valuables against high-velocity vertical vibrations during transit.
                             </p>
 
-                            <h3 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight mt-8">Secret 1: Leave Clothes on Hangers</h3>
+                            <h2 class="text-display text-lg sm:text-xl font-black text-slate-955 uppercase tracking-tight mt-8">Secret 1: Leave Clothes on Hangers</h2>
                             <p>
                                 Taking shirts and dresses off hangers, folding them into cardboard suitcases, and then re-hanging them in your next bedroom is an enormous waste of precious time. Instead, slip heavy-duty bin bags or clothing covers over clusters of 10-15 hanging clothes, tying the bag tightly around the hanger hooks.
                             </p>
@@ -159,9 +155,9 @@ get_header(); ?>
 
                     <!-- Post comments area -->
                     <div class="pt-12 border-t border-zinc-200 space-y-6">
-                        <h3 class="text-display text-lg font-black text-slate-955 uppercase tracking-tight">
+                        <h2 class="text-display text-lg font-black text-slate-955 uppercase tracking-tight">
                             Reader Comments (2)
-                        </h3>
+                        </h2>
                         <div class="space-y-4">
                             <div class="p-5 rounded-2xl border border-zinc-200 bg-zinc-50/50 space-y-1">
                                 <div class="flex items-center justify-between text-xs font-mono font-bold text-slate-450 uppercase">
@@ -185,7 +181,7 @@ get_header(); ?>
 
                         <!-- Add a comment form -->
                         <form id="comment-form" class="p-6 rounded-3xl border border-zinc-200 space-y-4">
-                            <h4 class="text-xs font-mono font-black text-slate-450 uppercase tracking-widest block m-0">Leave a Reply</h4>
+                            <h3 class="text-xs font-mono font-black text-slate-450 uppercase tracking-widest block m-0">Leave a Reply</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <input type="text" required placeholder="Name *" class="w-full bg-white border border-zinc-350 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-[#E53935]" />
                                 <input type="email" required placeholder="Email *" class="w-full bg-white border border-zinc-350 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-[#E53935]" />
@@ -204,7 +200,7 @@ get_header(); ?>
                     
                     <!-- Search widget -->
                     <div class="p-6 rounded-3xl border border-zinc-200 bg-zinc-50 space-y-3 text-left">
-                        <h3 class="text-xs font-mono font-black text-slate-955 uppercase tracking-wider m-0">Search Journal</h3>
+                        <h2 class="text-xs font-mono font-black text-slate-955 uppercase tracking-wider m-0">Search Journal</h2>
                         <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="relative">
                             <input type="search" name="s" placeholder="Search..." class="w-full bg-white border border-zinc-250 rounded-xl pl-4 pr-10 py-2.5 text-xs font-semibold focus:outline-none focus:border-[#E53935]" />
                             <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#E53935] cursor-pointer">
@@ -217,7 +213,7 @@ get_header(); ?>
                     <div class="p-6 rounded-3xl border-2 border-slate-950 bg-slate-950 text-white space-y-4 text-left relative overflow-hidden">
                         <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,57,53,0.15),transparent_50%)] pointer-events-none"></div>
                         <div class="relative z-10 space-y-3">
-                            <h3 class="text-display text-lg font-black uppercase tracking-tight m-0">Moving in Manchester?</h3>
+                            <h2 class="text-display text-lg font-black uppercase tracking-tight m-0">Moving in Manchester?</h2>
                             <p class="text-zinc-400 text-xs leading-relaxed font-semibold">
                                 Get an instant, fixed-price removals estimate online. We guarantee top punctuality and premium wrapping.
                             </p>
@@ -230,13 +226,13 @@ get_header(); ?>
 
                     <!-- Author Details widget -->
                     <div class="p-6 rounded-3xl border border-zinc-200 bg-zinc-50 space-y-4 text-left">
-                        <h3 class="text-xs font-mono font-black text-slate-955 uppercase tracking-wider m-0">Author Bio</h3>
+                        <h2 class="text-xs font-mono font-black text-slate-955 uppercase tracking-wider m-0">Author Bio</h2>
                         <div class="flex items-center gap-3">
                             <span class="h-10 w-10 rounded-full bg-[#E53935]/10 text-[#E53935] flex items-center justify-center font-mono font-black text-sm uppercase">
                                 <?php echo $is_checklist_guide ? 'DH' : ($is_packing_secrets ? 'SJ' : 'RM'); ?>
                             </span>
                             <div>
-                                <h4 class="text-xs font-black text-slate-955 m-0 uppercase"><?php echo $is_checklist_guide ? 'David Henderson' : ($is_packing_secrets ? 'Sarah Jenkins' : 'Relocations Manager'); ?></h4>
+                                <h3 class="text-xs font-black text-slate-955 m-0 uppercase"><?php echo $is_checklist_guide ? 'David Henderson' : ($is_packing_secrets ? 'Sarah Jenkins' : 'Relocations Manager'); ?></h3>
                                 <span class="text-[9px] font-mono font-bold text-slate-400 uppercase"><?php echo $is_checklist_guide ? 'Senior Relocations Expert' : ($is_packing_secrets ? 'Principal Packing Stylist' : 'Removals Crew Coordinator'); ?></span>
                             </div>
                         </div>

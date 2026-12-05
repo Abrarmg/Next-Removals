@@ -91,7 +91,7 @@ get_header(); ?>
               'id' => 'faq-3',
               'cat' => 'general',
               'q' => 'What happens if my property chain collapses or completion is delayed?',
-              'a' => 'We understand that property moves are complex and Completion Day delays are common. Next Removals does not charge immediate penalty fees. We keep our schedules agile and do our absolute best to hold your team, store your items temporarily if needed, and adjust the slot to match your updated exchange timetables.'
+              'a' => 'We understand that property moves are complex and Completion Day delays are common. ' . nr_business_name() . ' does not charge immediate penalty fees. We keep our schedules agile and do our absolute best to hold your team, store your items temporarily if needed, and adjust the slot to match your updated exchange timetables.'
             ),
             array(
               'id' => 'faq-4',
@@ -136,7 +136,7 @@ get_header(); ?>
               'id' => 'faq-10',
               'cat' => 'safety',
               'q' => 'Are my household items fully insured during the move?',
-              'a' => 'Yes. Next Removals is fully insured, so your belongings are covered throughout the entire journey. Every job features robust Goods in Transit insurance and up to £10 Million public liability cover.'
+              'a' => 'Yes. ' . nr_business_name() . ' is fully insured, so your belongings are covered throughout the entire journey. Every job features robust Goods in Transit insurance and up to £10 Million public liability cover.'
             ),
             array(
               'id' => 'faq-11',
@@ -151,25 +151,21 @@ get_header(); ?>
               'a' => 'Yes, our team is trained to lift and secure heavy, delicate, and high-value pieces. We use specific heavy-duty webbing straps, custom transit cases, and specialized load-spreading techniques to secure your high-value cargo.'
             )
           );
-          foreach ($faqs as $f) : ?>
-            <div data-cat="<?php echo esc_attr($f['cat']); ?>" data-q="<?php echo esc_attr(strtolower($f['q'])); ?>" data-a="<?php echo esc_attr(strtolower($f['a'])); ?>" class="faq-page-card overflow-hidden rounded-2xl border border-zinc-200 bg-white hover:border-zinc-300 shadow-xs transition-all duration-300 faq-accordion">
-              <button class="faq-accordion-btn flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-slate-50/40 select-none cursor-pointer">
-                <span class="text-display text-sm font-black text-slate-950 md:text-base m-0 leading-tight uppercase tracking-normal">
-                  <?php echo esc_html($f['q']); ?>
-                </span>
-                
-                <span class="faq-accordion-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-50 text-slate-600 border border-zinc-200 transition-all duration-300">
-                  <i data-lucide="chevron-down" class="h-4 w-4"></i>
-                </span>
-              </button>
-
-              <div class="faq-accordion-content hidden">
-                <div class="p-6 text-xs sm:text-sm text-slate-650 leading-relaxed border-t border-zinc-150 font-semibold bg-slate-50/40">
-                  <?php echo esc_html($f['a']); ?>
-                </div>
-              </div>
-            </div>
-          <?php endforeach; ?>
+          $nr_faq_items = array();
+          foreach ( $faqs as $f ) {
+              $nr_faq_items[] = array(
+                  'q'     => $f['q'],
+                  'a'     => $f['a'],
+                  'class' => 'faq-page-card',
+                  'attrs' => array(
+                      'data-cat' => $f['cat'],
+                      'data-q'   => strtolower( $f['q'] ),
+                      'data-a'   => strtolower( $f['a'] ),
+                  ),
+              );
+          }
+          get_template_part( 'partials/faq', null, array( 'items' => $nr_faq_items ) );
+          ?>
         </div>
         
         <!-- Empty state -->
@@ -198,9 +194,9 @@ get_header(); ?>
             </p>
           </div>
           <div class="flex gap-3 w-full sm:w-auto shrink-0 flex-col sm:flex-row">
-            <a href="tel:+447345889207" class="rounded-full bg-white border border-zinc-250 hover:bg-zinc-50 text-slate-850 font-sans text-xs font-black uppercase tracking-widest py-3 px-6 text-center transition-all inline-flex items-center justify-center gap-2">
+            <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="rounded-full bg-white border border-zinc-250 hover:bg-zinc-50 text-slate-850 font-sans text-xs font-black uppercase tracking-widest py-3 px-6 text-center transition-all inline-flex items-center justify-center gap-2">
               <i data-lucide="phone" class="h-4 w-4 text-[#E53935]"></i>
-              <span>Call 07345 889207</span>
+              <span>Call <?php echo esc_html( nr_setting( 'phone_display' ) ); ?></span>
             </a>
           </div>
         </div>
@@ -222,7 +218,7 @@ get_header(); ?>
                 <i data-lucide="truck" class="h-4.5 w-4.5"></i>
                 <span>Get Free Quote</span>
               </button>
-              <a href="tel:+447345889207" class="w-full sm:w-auto rounded-full border-2 border-zinc-700 bg-transparent hover:bg-zinc-800 text-white font-sans text-xs font-black uppercase tracking-widest py-3.5 px-8 text-center transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+              <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="w-full sm:w-auto rounded-full border-2 border-zinc-700 bg-transparent hover:bg-zinc-800 text-white font-sans text-xs font-black uppercase tracking-widest py-3.5 px-8 text-center transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
                 <i data-lucide="phone" class="h-4.5 w-4.5 text-[#E53935]"></i>
                 <span>Contact Dispatch</span>
               </a>
@@ -236,6 +232,7 @@ get_header(); ?>
 
       </div>
     </div>
+    <?php get_template_part( 'partials/quote-form' ); ?>
 </main>
 
 <?php get_footer(); ?>

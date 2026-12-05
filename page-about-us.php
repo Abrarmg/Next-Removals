@@ -17,11 +17,11 @@ get_header(); ?>
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <span class="text-[10px] uppercase font-black tracking-widest text-[#E53935] bg-red-50 px-3 py-1.5 rounded-full border border-red-100">
+              <p class="text-[10px] uppercase font-black tracking-widest text-[#E53935] bg-red-50 px-3 py-1.5 rounded-full border border-red-100">
                 Who We Are
-              </span>
+              </p>
               <h1 class="text-display text-3xl sm:text-4xl md:text-[44px] font-black tracking-tight text-slate-950 uppercase mt-4 leading-none">
-                About Next Removals
+                About <?php echo esc_html( nr_business_name() ); ?>
               </h1>
               <p class="text-sm font-semibold text-slate-500 mt-2">
                 Manchester's Trusted Local Family Movers
@@ -45,7 +45,7 @@ get_header(); ?>
           <div class="lg:col-span-7 space-y-6 text-left">
             <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase text-[#E53935] tracking-widest">
               <i data-lucide="sparkles" class="h-4.5 w-4.5 text-[#E53935] fill-current animate-pulse shrink-0"></i>
-              <span>Proudly Independent & Local</span>
+              <p>Proudly Independent & Local</p>
             </div>
             
             <h2 class="text-display text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-slate-950 leading-tight uppercase">
@@ -64,7 +64,7 @@ get_header(); ?>
 
             <div class="grid grid-cols-3 gap-4 pt-4 border-t border-zinc-150" id="about-metrics-grid" data-delay-step="0.1">
               <div class="text-left trust-scale-item">
-                <span class="block text-xl sm:text-2xl font-black text-[#E53935] counter-up" data-target="100" data-suffix="%">0%</span>
+                <span class="block text-xl sm:text-2xl font-black text-[#E53935]">100%</span>
                 <span class="text-[10px] font-black uppercase text-slate-500 tracking-wider">Local Team</span>
               </div>
               <div class="text-left trust-scale-item">
@@ -72,7 +72,7 @@ get_header(); ?>
                 <span class="text-[10px] font-black uppercase text-slate-500 tracking-wider">Insured Cover</span>
               </div>
               <div class="text-left trust-scale-item">
-                <span class="block text-xl sm:text-2xl font-black text-slate-950"><span class="counter-up inline-block" data-target="5">0</span> ★★★★★</span>
+                <span class="block text-xl sm:text-2xl font-black text-slate-950">5.0 ★</span>
                 <span class="text-[10px] font-black uppercase text-slate-500 tracking-wider">Direct Reviews</span>
               </div>
             </div>
@@ -82,28 +82,28 @@ get_header(); ?>
           <div class="lg:col-span-5 relative" id="about-visual-collage">
             <div class="grid grid-cols-2 gap-4">
               <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm relative group aspect-square">
-                <img src="https://i.ibb.co/4gtD69cy/Whats-App-Image-2026-05-20-at-3-04-27-PM.jpg" alt="Next Removals - Our Team in Action" title="About Next Removals: Our Team in Action" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <?php echo nr_image( 'van-loaded-boxes', array( 'class' => 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105', 'sizes' => 'thumb' ) ); ?>
                 <div class="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
                   <span class="text-[9px] font-black uppercase tracking-wider text-white bg-slate-950/80 px-2 py-1 rounded-md">Our Team in Action</span>
                 </div>
               </div>
 
               <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm relative group aspect-square translate-y-4">
-                <img src="https://i.ibb.co/Mk642GZk/Whats-App-Image-2026-05-20-at-3-04-22-PM-1.jpg" alt="Next Removals - Safe Van Packing Layout" title="About Next Removals: Safe Van Packing Layout" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <?php echo nr_image( 'luton-van', array( 'class' => 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105', 'sizes' => 'thumb' ) ); ?>
                 <div class="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
                   <span class="text-[9px] font-black uppercase tracking-wider text-white bg-slate-950/80 px-2 py-1 rounded-md">Safe Van Packing Layout</span>
                 </div>
               </div>
 
               <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm relative group aspect-square -translate-y-4">
-                <img src="https://i.ibb.co/jZDMnfGB/Whats-App-Image-2026-05-20-at-3-04-23-PM.jpg" alt="Next Removals - Secure Luton Interior" title="About Next Removals: Secure Luton Interior" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <?php echo nr_image( 'black-pallet-van', array( 'class' => 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105', 'sizes' => 'thumb' ) ); ?>
                 <div class="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
                   <span class="text-[9px] font-black uppercase tracking-wider text-white bg-slate-950/80 px-2 py-1 rounded-md">Secure Luton Interior</span>
                 </div>
               </div>
 
               <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm relative group aspect-square">
-                <img src="https://i.ibb.co/hJ18LQJv/Whats-App-Image-2026-05-20-at-3-04-26-PM.jpg" alt="Next Removals - Delicate Bubble Wrapping" title="About Next Removals: Delicate Bubble Wrapping" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <?php echo nr_image( 'wrapped-pallet-warehouse', array( 'class' => 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105', 'sizes' => 'thumb' ) ); ?>
                 <div class="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
                   <span class="text-[9px] font-black uppercase tracking-wider text-white bg-slate-950/80 px-2 py-1 rounded-md">Delicate Bubble Wrapping</span>
                 </div>
@@ -116,9 +116,9 @@ get_header(); ?>
         <div class="py-16 border-t border-b border-zinc-200 bg-zinc-50/50 rounded-3xl p-6 sm:p-10 md:p-14 lg:p-16 mb-24 text-left" id="about-who-we-are">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
             <div class="lg:col-span-4">
-              <span class="text-[10px] font-black tracking-widest uppercase text-[#E53935] block mb-2">
+              <p class="text-[10px] font-black tracking-widest uppercase text-[#E53935] block mb-2">
                 Origin Story
-              </span>
+              </p>
               <h3 class="text-display text-xl sm:text-2xl lg:text-[28px] font-black text-slate-950 uppercase leading-tight">
                 Who We Are
               </h3>
@@ -129,11 +129,11 @@ get_header(); ?>
             
             <div class="lg:col-span-8 space-y-6 text-slate-600 text-sm sm:text-base leading-relaxed">
               <p class="font-bold text-slate-955 text-base">
-                Next Removals was built on a simple idea: moving house shouldn't be a nightmare.
+                <?php echo esc_html( nr_business_name() ); ?> was built on a simple idea: moving house shouldn't be a nightmare.
               </p>
               
               <p>
-                We've seen how stressful it gets. The last-minute changes. The chain that falls through. The removal firm that cancels on moving day. We started Next Removals because we knew there was a better way to do this.
+                We've seen how stressful it gets. The last-minute changes. The chain that falls through. The removal firm that cancels on moving day. We started <?php echo esc_html( nr_business_name() ); ?> because we knew there was a better way to do this.
               </p>
 
               <p>
@@ -153,9 +153,9 @@ get_header(); ?>
         <!-- Section 3: What We Stand For -->
         <div class="mb-24 text-center" id="about-stand-for">
           <div class="max-w-2xl mx-auto mb-16">
-            <span class="text-[10px] font-black tracking-widest text-[#E53935] uppercase bg-red-50 border border-red-100 px-3 py-1 rounded-full">
+            <p class="text-[10px] font-black tracking-widest text-[#E53935] uppercase bg-red-50 border border-red-100 px-3 py-1 rounded-full">
               What We Stand For
-            </span>
+            </p>
             <h2 class="text-display text-2xl sm:text-3xl font-black text-slate-955 uppercase mt-4">
               Core Principles in Action
             </h2>
@@ -214,7 +214,7 @@ get_header(); ?>
           <div class="lg:col-span-5 text-left">
             <div class="inline-flex items-center gap-1.5 text-[9px] font-black uppercase text-[#E53935] tracking-widest bg-[#E53935]/10 border border-[#E53935]/30 px-2.5 py-1 rounded-full mb-4">
               <i data-lucide="shield-check" class="h-4 w-4"></i>
-              <span>Full Carrier Governance</span>
+              <p>Full Carrier Governance</p>
             </div>
             
             <h2 class="text-display text-2xl sm:text-3xl font-black uppercase leading-tight tracking-tight">
@@ -226,7 +226,7 @@ get_header(); ?>
             </p>
             
             <div class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/40">
-              <img src="https://i.ibb.co/35z0dCWm/Chat-GPT-Image-May-31-2026-12-22-26-PM.png" alt="Families and businesses trusting professional removals in Manchester" title="Trusted Next Removals Manchester Customer Logistics Service" loading="lazy" class="w-full h-auto object-cover opacity-90" />
+              <?php echo nr_image( 'luton-van', array( 'class' => 'w-full h-auto object-cover opacity-90', 'sizes' => 'half' ) ); ?>
             </div>
           </div>
 
@@ -247,7 +247,7 @@ get_header(); ?>
               </div>
               <div>
                 <h3 class="font-sans text-xs sm:text-sm font-black text-white uppercase tracking-tight">Zero Subcontractors</h3>
-                <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed font-semibold mt-2">When you book with Next Removals, our core team turns up. The same dedicated, experienced specialists you consult with on day one are the ones securing your belongings safely.</p>
+                <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed font-semibold mt-2">When you book with <?php echo esc_html( nr_business_name() ); ?>, our core team turns up. The same dedicated, experienced specialists you consult with on day one are the ones securing your belongings safely.</p>
               </div>
             </div>
 
@@ -267,9 +267,9 @@ get_header(); ?>
         <div class="mb-24 text-left p-6 sm:p-10 p-12 border border-zinc-200 rounded-3xl relative overflow-hidden" id="about-areas">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span class="text-[10px] font-black tracking-widest text-[#E53935] uppercase bg-red-50 border border-red-100 px-3 py-1 rounded-full">
+              <p class="text-[10px] font-black tracking-widest text-[#E53935] uppercase bg-red-50 border border-red-100 px-3 py-1 rounded-full">
                 Regional Logistics
-              </span>
+              </p>
               <h2 class="text-display text-xl sm:text-2xl font-black text-slate-950 uppercase mt-4">
                 Areas We Cover
               </h2>
@@ -279,7 +279,7 @@ get_header(); ?>
             </div>
             
             <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-955 text-white hover:bg-zinc-800 transition-colors text-xs font-black uppercase tracking-widest shrink-0 w-fit cursor-pointer">
-              <span>View Interactive Map</span>
+              <span>See every Greater Manchester area we cover</span>
               <i data-lucide="arrow-right" class="h-4 w-4 text-[#E53935]"></i>
             </a>
           </div>
@@ -345,9 +345,9 @@ get_header(); ?>
           <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(229,57,53,0.02),transparent_60%)] pointer-events-none"></div>
           
           <div class="max-w-2xl mx-auto space-y-6">
-            <span class="text-[10px] font-black tracking-widest text-[#E53935] uppercase bg-[#E53935]/10 border border-[#E53935]/30 px-3 py-1 rounded-full">
+            <p class="text-[10px] font-black tracking-widest text-[#E53935] uppercase bg-[#E53935]/10 border border-[#E53935]/30 px-3 py-1 rounded-full">
               Get Started Today
-            </span>
+            </p>
             
             <h2 class="text-display text-2xl sm:text-3xl lg:text-[34px] font-black text-slate-950 uppercase leading-tight tracking-tight">
               Ready to Book Your Move?
@@ -367,9 +367,9 @@ get_header(); ?>
                 <i data-lucide="arrow-right" class="h-4 w-4"></i>
               </button>
               
-              <a href="tel:+447345889207" class="w-full sm:w-auto rounded-full bg-slate-950 hover:bg-zinc-800 px-8 py-4 text-center text-xs font-black text-white uppercase tracking-widest transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="w-full sm:w-auto rounded-full bg-slate-950 hover:bg-zinc-800 px-8 py-4 text-center text-xs font-black text-white uppercase tracking-widest transition-all flex items-center justify-center gap-2 cursor-pointer">
                 <i data-lucide="phone" class="h-3.5 w-3.5 text-[#E53935] fill-[#E53935]"></i>
-                <span>Call Now (+44 7345 889207)</span>
+                <span>Call Now (<?php echo esc_html( nr_setting( 'phone_display' ) ); ?>)</span>
               </a>
             </div>
           </div>
@@ -377,6 +377,7 @@ get_header(); ?>
 
       </div>
     </div>
+    <?php get_template_part( 'partials/quote-form' ); ?>
 </main>
 
 <?php get_footer(); ?>

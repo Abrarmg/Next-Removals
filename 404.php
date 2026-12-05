@@ -21,7 +21,7 @@ get_header(); ?>
                 Page Not Found
             </h2>
             <p class="text-slate-500 text-sm font-semibold leading-relaxed max-w-sm mx-auto">
-                Sorry, the page you are looking for does not exist or has been relocated to another address in the Next Removals network.
+                Sorry, the page you are looking for does not exist or has been relocated to another address in the <?php echo esc_html( nr_business_name() ); ?> network.
             </p>
         </div>
         

@@ -3,6 +3,33 @@
  * Next Removals Theme Functions
  */
 
+// Settings > Business Settings, and the nr_setting() helper.
+require_once get_template_directory() . '/inc/business-settings.php';
+
+// JSON-LD structured data (MovingCompany, Service, FAQPage, BreadcrumbList).
+require_once get_template_directory() . '/inc/schema.php';
+
+// Media Library images by key (see scripts/import-images.php).
+require_once get_template_directory() . '/inc/images.php';
+
+// Area Page template fields (meta box) for /house-removals-{town}/ pages.
+require_once get_template_directory() . '/inc/area-pages.php';
+
+// Service Page template fields (meta box) for the 6 service pages.
+require_once get_template_directory() . '/inc/service-pages.php';
+
+// Quote form backend: REST route /wp-json/nr/v1/quote -> GoHighLevel webhook.
+require_once get_template_directory() . '/inc/quote.php';
+
+// GA4 (only when a GA4 ID is set in Business Settings).
+require_once get_template_directory() . '/inc/analytics.php';
+
+// Sticky Call / WhatsApp / Get Quote bar on phones.
+require_once get_template_directory() . '/inc/mobile-bar.php';
+
+// Appearance > Theme Setup: runs scripts/ (image import, page migrations, menu) from WP admin.
+require_once get_template_directory() . '/inc/setup.php';
+
 if ( ! function_exists( 'next_removals_setup' ) ) {
     function next_removals_setup() {
         // Dynamic title tag support
@@ -41,32 +68,121 @@ if ( ! function_exists( 'next_removals_setup' ) ) {
 add_action( 'after_setup_theme', 'next_removals_setup' );
 
 /**
- * Enqueue scripts and styles
+ * SEO tags (<title>, meta description, canonical, Open Graph, Twitter, sitemap)
+ * are managed by Rank Math. The theme must not print its own; it only declares
+ * title-tag support above and calls wp_head() once in header.php.
+ *
+ * Remove the WordPress core users sitemap (wp-sitemap-users-1.xml) so author
+ * archives are not advertised to search engines.
  */
+function nr_disable_users_sitemap( $provider, $name ) {
+    return 'users' === $name ? false : $provider;
+}
+add_filter( 'wp_sitemaps_add_provider', 'nr_disable_users_sitemap', 10, 2 );
+
+/**
+ * Enqueue scripts and styles.
+ *
+ * CSS: one stylesheet, assets/css/style.css, built by `npm run build` from
+ * assets/css/src (purged Tailwind, self-hosted @font-face rules) plus the
+ * theme's style.css. style.css is no longer enqueued on its own (it keeps the
+ * theme header WordPress reads); after editing it, run `npm run build:css`.
+ *
+ * JS: every script is deferred. Sitewide: icons.js (Lucide subset), main.js
+ * (menu, quote buttons, header, scroll reveals), tracking.js (attribution,
+ * phone/WhatsApp click events, mobile bar). Per page: gallery.js (homepage),
+ * filters.js (Service Areas and FAQ pages), quote-form.js (enqueued by
+ * partials/quote-form.php only where the form is shown).
+ */
+function nr_asset_version( $path ) {
+    $file = get_template_directory() . '/' . $path;
+    return file_exists( $file ) ? (string) filemtime( $file ) : null;
+}
+
 function next_removals_scripts() {
-    // Compiled Tailwind CSS Stylesheet
-    wp_enqueue_style( 'next-removals-main-style', get_template_directory_uri() . '/assets/css/style.css', array(), filemtime( get_template_directory() . '/assets/css/style.css' ) );
+    $uri   = get_template_directory_uri();
+    $defer = array( 'strategy' => 'defer', 'in_footer' => false );
 
-    // Theme stylesheet (header info & sub-menu overrides) - loaded AFTER Tailwind, automatic cache-busting
-    wp_enqueue_style( 'next-removals-theme-style', get_stylesheet_uri(), array( 'next-removals-main-style' ), filemtime( get_template_directory() . '/style.css' ) );
+    wp_enqueue_style( 'next-removals-main-style', $uri . '/assets/css/style.css', array(), nr_asset_version( 'assets/css/style.css' ) );
 
-    // Enqueue Google Fonts (Montserrat, Poppins, JetBrains Mono)
-    wp_enqueue_style( 'next-removals-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap', array(), null );
+    wp_enqueue_script( 'nr-icons', $uri . '/assets/js/icons.js', array(), nr_asset_version( 'assets/js/icons.js' ), $defer );
+    wp_enqueue_script( 'next-removals-main-script', $uri . '/assets/js/main.js', array( 'nr-icons' ), nr_asset_version( 'assets/js/main.js' ), $defer );
+    wp_enqueue_script( 'nr-tracking', $uri . '/assets/js/tracking.js', array(), nr_asset_version( 'assets/js/tracking.js' ), $defer );
 
-    // Lucide Icons CDN
-    wp_enqueue_script( 'lucide-icons', 'https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js', array(), '0.469.0', true );
+    // Registered here, enqueued by partials/quote-form.php when the form renders
+    // (by then the <head> is printed, so it goes in the footer).
+    wp_register_script( 'nr-quote-form', $uri . '/assets/js/quote-form.js', array( 'nr-tracking' ), nr_asset_version( 'assets/js/quote-form.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 
-    // Main Vanilla JS
-    wp_enqueue_script( 'next-removals-main-script', get_template_directory_uri() . '/assets/js/main.js', array( 'lucide-icons' ), filemtime( get_template_directory() . '/assets/js/main.js' ), true );
+    if ( is_front_page() ) {
+        wp_enqueue_script( 'nr-gallery', $uri . '/assets/js/gallery.js', array( 'next-removals-main-script' ), nr_asset_version( 'assets/js/gallery.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+    }
+    if ( is_page( array( 'service-areas', 'faq' ) ) ) {
+        wp_enqueue_script( 'nr-filters', $uri . '/assets/js/filters.js', array(), nr_asset_version( 'assets/js/filters.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+    }
 
-    // Pass site URL / API endpoint to JS if needed
     wp_localize_script( 'next-removals-main-script', 'nextRemovalsSettings', array(
-        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-        'themeUrl' => get_template_directory_uri(),
+        'themeUrl' => $uri,
         'siteUrl'  => site_url(),
+        // Business details from Settings > Business Settings.
+        'businessName' => nr_business_name(),
+        'telUrl'       => esc_url_raw( nr_tel_url(), array( 'tel' ) ),
+        'whatsappUrl'  => esc_url_raw( nr_whatsapp_url() ),
+        // Where quote buttons go on pages that have no quote form (e.g. blog posts).
+        'quoteUrl'     => home_url( '/contact/#get-quote' ),
     ) );
 }
 add_action( 'wp_enqueue_scripts', 'next_removals_scripts' );
+
+/**
+ * Preloads, printed right after <meta charset> (wp_head priority 1):
+ * - the main font file: Poppins 600 (font-semibold), the weight with the most
+ *   above-the-fold text on mobile on the homepage and area pages;
+ * - the page's hero image (homepage hero, service-page featured image), with
+ *   the same srcset/sizes as the <img> so the browser fetches one file.
+ */
+function nr_preload_assets() {
+    printf(
+        '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+        esc_url( get_template_directory_uri() . '/assets/fonts/poppins-600.woff2' )
+    );
+
+    $id = 0;
+    if ( is_front_page() && function_exists( 'nr_image_id' ) ) {
+        $id = nr_image_id( 'hero' );
+        $sizes = nr_image_sizes( 'hero' );
+    } elseif ( is_page() && defined( 'NR_SERVICE_TEMPLATE' ) && is_page_template( NR_SERVICE_TEMPLATE ) && has_post_thumbnail() ) {
+        $id = get_post_thumbnail_id();
+        $sizes = nr_image_sizes( 'half' );   // same as templates/service-page.php
+    }
+    if ( ! $id ) {
+        return;
+    }
+    $src    = wp_get_attachment_image_url( $id, 'full' );
+    $srcset = wp_get_attachment_image_srcset( $id, 'full' );
+    if ( ! $src ) {
+        return;
+    }
+    printf(
+        '<link rel="preload" as="image" href="%s"%s%s fetchpriority="high">' . "\n",
+        esc_url( $src ),
+        $srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '"' : '',
+        $srcset ? ' imagesizes="' . esc_attr( $sizes ) . '"' : ''
+    );
+}
+add_action( 'wp_head', 'nr_preload_assets', 1 );
+
+/** WordPress emoji script and styles: not used by the theme. */
+function nr_disable_emoji() {
+    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+    remove_action( 'wp_print_styles', 'print_emoji_styles' );
+    remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+    remove_action( 'admin_print_styles', 'print_emoji_styles' );
+    remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+    remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+    remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+    add_filter( 'emoji_svg_url', '__return_false' );
+}
+add_action( 'init', 'nr_disable_emoji' );
 
 /**
  * Custom walker or helper for wp_nav_menu to match Tailwind classes
@@ -116,60 +232,6 @@ class Next_Removals_Header_Menu_Walker extends Walker_Nav_Menu {
     }
 }
 
-/**
- * AJAX quote lead submission handler
- */
-function next_removals_submit_quote_handler() {
-    // Basic verification and sanitization
-    $name = sanitize_text_field( $_POST['name'] ?? '' );
-    $phone = sanitize_text_field( $_POST['phone'] ?? '' );
-    $email = sanitize_email( $_POST['email'] ?? '' );
-    $from = sanitize_text_field( $_POST['fromPostcode'] ?? '' );
-    $to = sanitize_text_field( $_POST['toPostcode'] ?? '' );
-    $size = sanitize_text_field( $_POST['homeSize'] ?? '' );
-    $date = sanitize_text_field( $_POST['moveDate'] ?? '' );
-    $notes = sanitize_textarea_field( $_POST['notes'] ?? '' );
-
-    if ( empty( $name ) || empty( $email ) ) {
-        wp_send_json_error( array( 'message' => 'Required fields missing' ) );
-    }
-
-    // Destination email for client lead notification
-    $client_lead_email = 'ibrarsargana7840@gmail.com';
-    $subject = "New Quote Request from " . $name . " [" . $size . "]";
-    $headers = array('Content-Type: text/html; charset=UTF-8');
-
-    $message = "<h2>New Relocation Quote Lead Details</h2>";
-    $message .= "<p><strong>Name:</strong> " . esc_html($name) . "</p>";
-    $message .= "<p><strong>Phone:</strong> " . esc_html($phone) . "</p>";
-    $message .= "<p><strong>Email:</strong> " . esc_html($email) . "</p>";
-    $message .= "<p><strong>From Postcode:</strong> " . esc_html($from) . "</p>";
-    $message .= "<p><strong>To Postcode:</strong> " . esc_html($to) . "</p>";
-    $message .= "<p><strong>Property Size:</strong> " . esc_html($size) . "</p>";
-    $message .= "<p><strong>Proposed Date:</strong> " . esc_html($date) . "</p>";
-    if ( !empty($notes) ) {
-        $message .= "<p><strong>Additional Notes:</strong> " . nl2br(esc_html($notes)) . "</p>";
-    }
-
-    $sent = wp_mail( $client_lead_email, $subject, $message, $headers );
-
-    // Thank you email sent to the customer
-    $customer_subject = "Thank you for your quote request - Next Removals";
-    $customer_message = "<h2>Hi " . esc_html($name) . ",</h2>";
-    $customer_message .= "<p>Thank you for requesting a removal quote with Next Removals.</p>";
-    $customer_message .= "<p>We have received your request for a <strong>" . esc_html($size) . "</strong> move between <strong>" . esc_html($from) . "</strong> and <strong>" . esc_html($to) . "</strong>.</p>";
-    $customer_message .= "<p>One of our Greater Manchester relocation specialists will review this and contact you shortly to provide a fixed quote.</p>";
-    $customer_message .= "<br><p>Best regards,<br><strong>Next Removals Dispatch Team</strong><br>Website: <a href='https://nextremovals.com'>nextremovals.com</a></p>";
-
-    wp_mail( $email, $customer_subject, $customer_message, $headers );
-
-    wp_send_json_success( array( 
-        'message' => 'Lead logged successfully',
-        'sent' => $sent
-    ) );
-}
-add_action( 'wp_ajax_next_removals_submit_quote', 'next_removals_submit_quote_handler' );
-add_action( 'wp_ajax_nopriv_next_removals_submit_quote', 'next_removals_submit_quote_handler' );
 
 /**
  * 301 Redirects for legacy and short-form URLs to canonical URLs

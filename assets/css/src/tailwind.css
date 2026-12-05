@@ -1,0 +1,22 @@
+/*
+ * Source for assets/css/style.css. Build with `npm run build:css` (or
+ * `npm run build`). Output = purged Tailwind + base.css + the theme's
+ * style.css, as ONE render-blocking stylesheet. Only classes found in the
+ * theme's PHP and JS files are generated, so rebuild after adding a new
+ * utility class to a template, and after editing style.css.
+ */
+@import "tailwindcss" source(none);
+@import "./base.css";
+@import "../../../style.css";
+
+@source "../../../*.php";
+@source "../../../inc/**/*.php";
+@source "../../../partials/**/*.php";
+@source "../../../templates/**/*.php";
+@source "../../js/**/*.js";
+
+@theme {
+  --font-sans: "Poppins", "Poppins Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Montserrat", "Montserrat Fallback", sans-serif;
+}

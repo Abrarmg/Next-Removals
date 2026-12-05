@@ -13,7 +13,7 @@ get_header(); ?>
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-5">
             <div class="flex items-center gap-1.5 text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest bg-red-50 border border-red-100 rounded-full px-3 py-1 w-fit mx-auto">
                 <i data-lucide="truck" class="h-4 w-4 stroke-[2.5]"></i>
-                <span>Next Removals Logistics Network</span>
+                <p><?php echo esc_html( nr_business_name() ); ?> Logistics Network</p>
             </div>
             <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight">
                 OUR REMOVALS & LOGISTICS SERVICES
@@ -34,7 +34,7 @@ get_header(); ?>
                         'id' => 'house-removals',
                         'name' => 'House Removals',
                         'icon' => 'home',
-                        'image' => 'https://i.ibb.co/qF3b2Qwk/12404.jpg',
+                        'image' => 'movers-wrapping-sofa',
                         'desc' => 'Complete home relocations with expert packing options, heavy-duty protective covers, and dynamic route coordination. Fully insured and reliable.',
                         'link' => home_url('/house-removals-manchester/')
                     ),
@@ -42,15 +42,15 @@ get_header(); ?>
                         'id' => 'packing-services',
                         'name' => 'Packing Services',
                         'icon' => 'package',
-                        'image' => 'https://i.ibb.co/sd1qywtN/18194.jpg',
+                        'image' => 'couple-packing',
                         'desc' => 'Professional full-home packing or delicate fragile-only packing. We supply double-walled cartons, bubble wrap, and built-in wardrobe hanging rails.',
                         'link' => home_url('/packing-services-manchester/')
                     ),
                     array(
                         'id' => 'commercial-moving',
-                        'name' => 'Commercial Moving',
+                        'name' => 'Office Removals',
                         'icon' => 'briefcase',
-                        'image' => 'https://i.ibb.co/Y75bs8gx/66036.jpg',
+                        'image' => 'office-move',
                         'desc' => 'Tailored business and office relocations scheduled overnight or over weekends to guarantee zero business downtime. Includes secure server crates.',
                         'link' => home_url('/commercial-moving-manchester/')
                     ),
@@ -58,7 +58,7 @@ get_header(); ?>
                         'id' => 'furniture-moving',
                         'name' => 'Furniture Removals',
                         'icon' => 'armchair',
-                        'image' => 'https://i.ibb.co/qF3b2Qwk/12404.jpg',
+                        'image' => 'movers-wrapping-sofa',
                         'desc' => 'Specialist transport for pianos, heavy artwork, sofas, and wardrobes. Includes structural dismantling and reassembly with specialized tooling.',
                         'link' => home_url('/furniture-moving-manchester/')
                     ),
@@ -66,15 +66,15 @@ get_header(); ?>
                         'id' => 'same-day-removals',
                         'name' => 'Same Day Removals',
                         'icon' => 'zap',
-                        'image' => 'https://i.ibb.co/RVLgMGn/23769.jpg',
+                        'image' => 'couple-unloading-van',
                         'desc' => 'Rapid response, short-notice, and emergency relocation slots. Dedicated crews and vans standing by for direct immediate dispatch in Manchester.',
                         'link' => home_url('/same-day-removals-manchester/')
                     ),
                     array(
                         'id' => 'man-and-van',
-                        'name' => 'Man & Van Service',
+                        'name' => 'Man and Van',
                         'icon' => 'truck',
-                        'image' => 'https://i.ibb.co/vCxFqRKf/image.png',
+                        'image' => 'van-driver',
                         'desc' => 'Affordable and flexible moving vans for smaller flats, student relocations, single item pickups, and commercial freight distribution networks.',
                         'link' => home_url('/man-and-van-manchester/')
                     )
@@ -82,11 +82,7 @@ get_header(); ?>
                 foreach ($services as $srv) : ?>
                     <div class="group flex flex-col justify-between border border-zinc-200 bg-white rounded-2xl overflow-hidden shadow-xs hover:border-[#E53935] hover:shadow-lg transition-all duration-250 h-full">
                         <div class="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
-                            <img 
-                              src="<?php echo esc_url($srv['image']); ?>"
-                              alt="Professional <?php echo esc_attr($srv['name']); ?> in Manchester"
-                              class="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105"
-                            />
+                            <?php echo nr_image( $srv['image'], array( 'class' => 'w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105', 'sizes' => 'card' ) ); ?>
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/15 to-transparent pointer-events-none"></div>
                         </div>
 
@@ -96,9 +92,9 @@ get_header(); ?>
                                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 border border-red-100/60 text-[#E53935] transition-all duration-300 group-hover:scale-105 group-hover:bg-red-100">
                                         <i data-lucide="<?php echo esc_attr($srv['icon']); ?>" class="h-5 w-5"></i>
                                     </div>
-                                    <h3 class="text-xl font-bold text-slate-950 tracking-tight leading-snug uppercase">
+                                    <h2 class="text-xl font-bold text-slate-950 tracking-tight leading-snug uppercase">
                                         <?php echo esc_html($srv['name']); ?>
-                                    </h3>
+                                    </h2>
                                 </div>
                                 <p class="text-slate-600 text-sm leading-relaxed font-semibold">
                                     <?php echo esc_html($srv['desc']); ?>
@@ -106,13 +102,9 @@ get_header(); ?>
                             </div>
 
                             <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                                <a href="<?php echo esc_url($srv['link']); ?>" class="group/btnLink inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-950 hover:text-[#E53935] transition-colors duration-200">
-                                    <span>Learn More</span>
-                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1 text-[#E53935]"></i>
+                                <a href="<?php echo esc_url($srv['link']); ?>" class="inline-flex items-center justify-center rounded-full bg-[#E53935] hover:bg-[#c62828] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 px-5 py-2.5 text-[11px] font-black uppercase tracking-widest text-white shadow-xs cursor-pointer">
+                                    <span>See <?php echo esc_html($srv['name']); ?></span>
                                 </a>
-                                <button class="quote-trigger-btn inline-flex items-center justify-center rounded-full bg-[#E53935] hover:bg-[#c62828] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 px-5 py-2.5 text-[11px] font-black uppercase tracking-widest text-white shadow-xs cursor-pointer">
-                                    <span>Book Now</span>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -129,7 +121,7 @@ get_header(); ?>
                     <div class="h-12 w-12 rounded-xl bg-red-50 text-[#E53935] flex items-center justify-center border border-red-100">
                         <i data-lucide="shield-check" class="h-6 w-6"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-950 uppercase">£10M Public Liability</h3>
+                    <p class="text-lg font-bold text-slate-950 uppercase">£10M Public Liability</p>
                     <p class="text-slate-600 text-sm font-semibold leading-relaxed">
                         Comprehensive Goods in Transit protection and public liability insurances are active on every single removal route we operate.
                     </p>
@@ -138,7 +130,7 @@ get_header(); ?>
                     <div class="h-12 w-12 rounded-xl bg-red-50 text-[#E53935] flex items-center justify-center border border-red-100">
                         <i data-lucide="star" class="h-6 w-6"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-950 uppercase">5-Star Customer Rating</h3>
+                    <p class="text-lg font-bold text-slate-950 uppercase">5-Star Customer Rating</p>
                     <p class="text-slate-600 text-sm font-semibold leading-relaxed">
                         Highly recommended by families and businesses across Greater Manchester for our extreme care, punctuality, and hard work.
                     </p>
@@ -147,7 +139,7 @@ get_header(); ?>
                     <div class="h-12 w-12 rounded-xl bg-red-50 text-[#E53935] flex items-center justify-center border border-red-100">
                         <i data-lucide="badge-pound-sign" class="h-6 w-6"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-950 uppercase">No Hidden Surcharges</h3>
+                    <p class="text-lg font-bold text-slate-950 uppercase">No Hidden Surcharges</p>
                     <p class="text-slate-600 text-sm font-semibold leading-relaxed">
                         The price we estimate and confirm is the exact price you pay. We don't sneak in fuel surcharges, stairs fees, or key wait delays.
                     </p>
@@ -163,9 +155,9 @@ get_header(); ?>
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,57,53,0.15),transparent_50%)] pointer-events-none animate-pulse"></div>
                 
                 <div class="max-w-2xl mx-auto relative z-10 space-y-4">
-                    <span class="text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest bg-red-500/10 border border-[#E53935]/30 px-3.5 py-1.5 rounded-full inline-block select-none">
+                    <p class="text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest bg-red-500/10 border border-[#E53935]/30 px-3.5 py-1.5 rounded-full inline-block select-none">
                         GET YOUR FREE FIXED ESTIMATE
-                    </span>
+                    </p>
                     <h2 class="text-display text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight m-0">
                         Ready to Schedule Your Move?
                     </h2>
@@ -178,7 +170,7 @@ get_header(); ?>
                             <i data-lucide="truck" class="h-4.5 w-4.5"></i>
                             <span>Get Free Quote</span>
                         </button>
-                        <a href="tel:+447345889207" class="w-full sm:w-auto rounded-full border-2 border-zinc-700 bg-transparent hover:bg-zinc-800 text-white font-sans text-xs font-black uppercase tracking-widest py-3.5 px-8 text-center transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="w-full sm:w-auto rounded-full border-2 border-zinc-700 bg-transparent hover:bg-zinc-800 text-white font-sans text-xs font-black uppercase tracking-widest py-3.5 px-8 text-center transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
                             <i data-lucide="phone" class="h-4 w-4 text-[#E53935]"></i>
                             <span>Call Main Dispatch</span>
                         </a>
@@ -187,6 +179,7 @@ get_header(); ?>
             </div>
         </div>
     </section>
+    <?php get_template_part( 'partials/quote-form' ); ?>
 </main>
 
 <?php get_footer(); ?>

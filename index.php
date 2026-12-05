@@ -25,9 +25,9 @@ get_header();
                     ?>
                     <article id="post-<?php the_ID(); ?>" <?php post_class('bg-zinc-50 border border-zinc-200 rounded-2xl p-6 space-y-4 text-left'); ?>>
                         <header class="space-y-2">
-                            <span class="text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest bg-red-50 border border-red-100 rounded-full px-3 py-1 w-fit block">
+                            <p class="text-[10px] font-mono font-black text-[#E53935] uppercase tracking-widest bg-red-50 border border-red-100 rounded-full px-3 py-1 w-fit block">
                                 <?php the_category(', '); ?>
-                            </span>
+                            </p>
                             <h2 class="text-xl font-black text-slate-955 uppercase tracking-tight m-0">
                                 <a href="<?php the_permalink(); ?>" class="hover:text-[#E53935] transition-colors">
                                     <?php the_title(); ?>
