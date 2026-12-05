@@ -119,7 +119,7 @@ $nr_area_pages = array (
 
 Bramhall and Marple sit closer on the picturesque Peak District fringe — highlighting larger, often higher-value properties where bespoke furniture protection and careful handling of premium fittings are especially critical. We plan every single job around the specific property and street layout details before we arrive. No surprise delays, no working things out on the spot.',
       'parking_info' => 'Stockport Council parking suspensions or permits require early processing. We guide you through the local rules and timelines when setting up your booking.',
-      'council_url' => 'https://www.stockport.gov.uk/parking-restrictions/parking-restrictions-and-exemptions',
+      'council_url' => 'https://www.stockport.gov.uk/parking-dispensations',
       'price_rows' => 
       array (
         0 => 
@@ -401,7 +401,7 @@ We handle all of that for you. Lift bookings, loading bay reservations, comprehe
 
 At the other end of the spectrum, Horwich, Lostock, and Heaton sit as Bolton\'s highly desirable suburban hubs. These locations highlight magnificent detached and semi-detached homes that often encompass massive quantities of furniture, delicate outdoor setups, and premium decorative items requiring cautious loading. Over in Westhoughton and Atherton, we handle a gorgeous balance of modern family semi-detached estates designed with clear access ways and generous turning circles.',
       'parking_info' => 'Bolton Council permits dispensations and suspensions on selective residential roads. Check local parking controls before your moving date.',
-      'council_url' => 'https://www.bolton.gov.uk/parking/parking-dispensation',
+      'council_url' => 'https://www.bolton.gov.uk/parking-permits/parking-permits-1/3',
       'price_rows' => 
       array (
         0 => 
@@ -648,7 +648,7 @@ Bowdon and Hale are a different scale of job entirely. Featuring larger detached
 
 Chadderton represents a massive suburban footprint with a wide range of property layouts, from pre-war semi-detached houses to newer residential estates. Shaw and Royton to the north have predominantly semi-detached and traditional terraced housing with good road accessibility guidelines. Failsworth and Hollinwood sit directly on the Oldham-Manchester border—vibrant commuter lanes that see constant moving traffic on both sides. The Saddleworth villages — Uppermill, Delph, Dobcross, Diggle, and Greenfield — are a distinct kind of relocation task altogether. While the area is incredibly scenic, the narrow lanes, steep hills, and awkward stone cottage driveway access require precision, the absolute right size vehicle, and a team that knows these routes intimately. We cover the entire Saddleworth district regularly with outstanding results.',
       'parking_info' => 'Oldham Council coordinates parking suspensions for removals vehicles. Applying at least 5 working days in advance is highly recommended.',
-      'council_url' => 'https://www.oldham.gov.uk/info/200350/parking/2280/dispensations_suspensions_and_exemptions',
+      'council_url' => 'https://www.oldham.gov.uk/parking',
       'price_rows' => 
       array (
         0 => 

@@ -40,7 +40,7 @@ $nr_service_pages = array (
 <h2>Professional, Fully Insured Moving Service</h2>
 <p>Moving house is one of the most stressful things you\'ll ever do. We can\'t change that. But we can make the actual moving day a lot easier.</p>
 <p>Next Removals is a local house removal company based in Manchester. We carry out house removals in Manchester every day — from one-bed city centre flats to large five-bedroom family homes. If you need assistance with packing your items securely, we also offer a <a href="/packing-services-manchester/">professional packing service Manchester</a> to protect your fragile belongings. Our team is fully insured, arrives on time, and treats your belongings with absolute care.</p>
-<p>If you\'re looking for a reliable house removal company in Manchester, check out our full list of <a href="/service-areas/">removal areas across Greater Manchester</a>. Each move is customized based on your location and requirements. You can also view official <a href="https://www.gov.uk/apply-parking-bay-suspension">GOV.UK guidance on applying for parking bay suspension</a> to prepare for the arrival of our removals vans.</p>',
+<p>If you\'re looking for a reliable house removal company in Manchester, check out our full list of <a href="/service-areas/">removal areas across Greater Manchester</a>. Each move is customized based on your location and requirements. You can also view official <a href="https://www.manchester.gov.uk/info/500345/parking_restrictions/692/suspensions_and_dispensations">Manchester City Council guidance on parking bay suspensions</a> to prepare for the arrival of our removals vans.</p>',
     'whats_included' => 
     array (
       0 => 'A dedicated removal team (2 or 3 people depending on the size of your move)',
