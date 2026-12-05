@@ -202,8 +202,8 @@ get_header(); ?>
                     <div class="p-6 rounded-3xl border border-zinc-200 bg-zinc-50 space-y-3 text-left">
                         <h2 class="text-xs font-mono font-black text-slate-955 uppercase tracking-wider m-0">Search Journal</h2>
                         <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="relative">
-                            <input type="search" name="s" placeholder="Search..." class="w-full bg-white border border-zinc-250 rounded-xl pl-4 pr-10 py-2.5 text-xs font-semibold focus:outline-none focus:border-[#E53935]" />
-                            <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#E53935] cursor-pointer">
+                            <input type="search" name="s" placeholder="Search..." aria-label="Search the blog" class="w-full bg-white border border-zinc-250 rounded-xl pl-4 pr-10 py-2.5 text-xs font-semibold focus:outline-none focus:border-[#E53935]" />
+                            <button type="submit" aria-label="Search" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#E53935] cursor-pointer">
                                 <i data-lucide="search" class="h-4 w-4"></i>
                             </button>
                         </form>

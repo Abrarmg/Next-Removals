@@ -24,7 +24,7 @@ get_header(); ?>
                 } elseif ( is_author() ) {
                     echo 'AUTHOR: ' . get_the_author();
                 } else {
-                    echo 'REMOVALS BLOG & ARTICLES';
+                    echo esc_html( 'Moving Tips & Advice' );
                 }
                 ?>
             </h1>

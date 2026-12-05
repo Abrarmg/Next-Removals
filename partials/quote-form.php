@@ -46,7 +46,7 @@ $nr_h = in_array( $nr_args['heading_level'], array( 'h2', 'h3' ), true ) ? $nr_a
 $nr_label   = 'block text-[10px] font-black text-slate-300 tracking-wider uppercase mb-1';
 $nr_control = 'nr-qf-control w-full rounded-xl border border-slate-800 bg-slate-950/40 px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none';
 $nr_error   = 'nr-qf-error hidden mt-1 text-[11px] font-bold';
-$nr_btn     = 'w-full rounded-full bg-[#E53935] hover:bg-[#c62828] transition-all duration-200 py-3.5 text-center text-xs sm:text-sm font-black uppercase tracking-widest text-white shadow-md flex items-center justify-center gap-2 cursor-pointer';
+$nr_btn     = 'w-full rounded-full bg-[#C62828] hover:bg-[#B71C1C] transition-all duration-200 py-3.5 text-center text-xs sm:text-sm font-black uppercase tracking-widest text-white shadow-md flex items-center justify-center gap-2 cursor-pointer';
 
 /** One labelled field wrapper with its inline error slot. $control_html is built by the helpers below (escaped). */
 $nr_field = function ( $id, $label, $control_html ) use ( $nr_label, $nr_error ) {

@@ -549,7 +549,7 @@ get_header(); ?>
             <div class="space-y-4">
                 <?php
                 get_template_part( 'partials/faq', null, array( 'items' => array(
-                    array( 'q' => 'How much do house removals cost in Manchester?', 'a' => 'The cost depends on the size of your home, how far you\'re moving, and whether you need any extras like packing. Every move is different, so we always assess your specific requirements and give you a fixed quote upfront — no hidden charges and no surprises on the day.' ),
+                    array( 'q' => 'How do I get a fixed price for my move?', 'a' => 'Send us your move details using the quote form, or call or WhatsApp us. We check your property size, access and any packing you need, then give you one fixed written price, so there are no hidden charges and no surprises on the day.' ),
                     array( 'q' => 'Do you provide a packing service?', 'a' => 'Yes. Our team can pack your full home or just the rooms you\'d rather not deal with yourself. We use proper removal boxes, bubble wrap, and packing paper to make sure everything arrives safely. Just let us know when you get in touch and we\'ll include it in your quote.' ),
                     array( 'q' => 'Can you move us same day?', 'a' => 'In many cases, yes. We offer same day removals across Manchester when our schedule allows. The sooner you call, the better your chances of getting a slot. We\'d recommend calling before midday for same day bookings.' ),
                     array( 'q' => 'Are you fully insured?', 'a' => 'Yes. ' . esc_html( nr_business_name() ) . ' is fully insured, so your belongings are covered throughout the move. We carry goods in transit insurance and public liability cover on every job.' ),

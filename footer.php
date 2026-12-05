@@ -63,7 +63,7 @@
                 
                 <div class="grid grid-cols-2 gap-x-6 gap-y-4">
                     <div class="space-y-3">
-                        <span class="text-[9px] font-mono font-black text-slate-400 block uppercase tracking-wider">Services</span>
+                        <span class="text-[9px] font-mono font-black text-slate-500 block uppercase tracking-wider">Services</span>
                         <nav class="flex flex-col gap-2.5 text-xs font-bold uppercase tracking-wider">
                             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Home</a>
                             <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">About Us</a>
@@ -77,7 +77,7 @@
                     </div>
 
                     <div class="space-y-3">
-                        <span class="text-[9px] font-mono font-black text-slate-400 block uppercase tracking-wider">Coverage Areas</span>
+                        <span class="text-[9px] font-mono font-black text-slate-500 block uppercase tracking-wider">Coverage Areas</span>
                         <nav class="flex flex-col gap-2.5 text-xs font-bold uppercase tracking-wider">
                             <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Service Areas</a>
                             <a href="<?php echo esc_url( home_url( '/house-removals-salford/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Salford Removals</a>

@@ -16,7 +16,7 @@ get_header(); ?>
                 <p><?php echo esc_html( nr_business_name() ); ?> Logistics Network</p>
             </div>
             <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight">
-                OUR REMOVALS & LOGISTICS SERVICES
+                Removal Services in Manchester
             </h1>
             <p class="mt-4 text-slate-650 text-sm sm:text-base font-semibold max-w-3xl leading-relaxed m-0 mx-auto">
                 Providing standard-setting house moving, commercial relocation, professional packing, and same-day delivery services throughout Greater Manchester. Choose a service below to lock in your expert local crew.

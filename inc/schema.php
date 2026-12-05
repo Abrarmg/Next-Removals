@@ -5,6 +5,7 @@
  * wp_head:   one @graph with
  *              - MovingCompany (every page), from Settings > Business Settings
  *              - Service (service pages and area pages)
+ *              - BlogPosting (single blog posts)
  *              - BreadcrumbList (every page except the homepage)
  * wp_footer: FAQPage, built from the exact items partials/faq.php rendered on
  *            the page. The FAQ arrays only exist once the template runs, which
@@ -275,6 +276,40 @@ function nr_schema_print( $data ) {
 }
 
 /** wp_head: company + service + breadcrumbs. */
+/**
+ * BlogPosting for single blog posts (Rank Math's schema module is off, so the
+ * theme describes posts itself). Publisher is the business node.
+ */
+function nr_schema_blogposting() {
+    if ( ! is_singular( 'post' ) ) {
+        return null;
+    }
+    $post = get_queried_object();
+    $url  = get_permalink( $post );
+    $data = array(
+        '@type'            => 'BlogPosting',
+        '@id'              => $url . '#article',
+        'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
+        'description'      => wp_strip_all_tags( get_the_excerpt( $post ) ),
+        'mainEntityOfPage' => $url,
+        'url'              => $url,
+        'datePublished'    => get_the_date( 'c', $post ),
+        'dateModified'     => get_the_modified_date( 'c', $post ),
+        'inLanguage'       => 'en-GB',
+        'author'           => array(
+            '@type' => 'Organization',
+            'name'  => nr_business_name(),
+            'url'   => home_url( '/' ),
+        ),
+        'publisher'        => array( '@id' => nr_schema_company_id() ),
+    );
+    $image = get_the_post_thumbnail_url( $post, 'full' );
+    if ( $image ) {
+        $data['image'] = $image;
+    }
+    return $data;
+}
+
 function nr_schema_head() {
     if ( is_admin() || is_feed() ) {
         return;
@@ -282,6 +317,7 @@ function nr_schema_head() {
     $graph = array_values( array_filter( array(
         nr_schema_company(),
         nr_schema_service(),
+        nr_schema_blogposting(),
         nr_schema_breadcrumbs(),
     ) ) );
     nr_schema_print( array( '@context' => 'https://schema.org', '@graph' => $graph ) );

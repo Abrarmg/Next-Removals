@@ -16,7 +16,7 @@ get_header(); ?>
                 <p>Get In Touch With <?php echo esc_html( nr_business_name() ); ?></p>
             </div>
             <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight">
-                CONTACT OUR MANCHESTER OFFICE
+                Contact Next Removals Manchester
             </h1>
             <p class="mt-4 text-slate-650 text-sm sm:text-base font-semibold max-w-3xl leading-relaxed m-0 mx-auto font-sans">
                 Have a bespoke removals requirement, an office relocation enquiry, or need to discuss an upcoming move? Our team is available 7 days a week to support you.
@@ -46,7 +46,7 @@ get_header(); ?>
                                 <i data-lucide="phone" class="h-5 w-5"></i>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-[9px] font-mono font-black text-slate-400 uppercase tracking-wider block">Call Main Dispatch</span>
+                                <span class="text-[9px] font-mono font-black text-slate-500 uppercase tracking-wider block">Call Main Dispatch</span>
                                 <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="text-lg font-black text-slate-955 hover:text-[#E53935] transition-colors">
                                     <?php echo esc_html( nr_setting( 'phone_display' ) ); ?>
                                 </a>
@@ -60,7 +60,7 @@ get_header(); ?>
                                 <i data-lucide="mail" class="h-5 w-5"></i>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-[9px] font-mono font-black text-slate-400 uppercase tracking-wider block">Email Support Desk</span>
+                                <span class="text-[9px] font-mono font-black text-slate-500 uppercase tracking-wider block">Email Support Desk</span>
                                 <a href="<?php echo esc_url( nr_mailto_url() ); ?>" class="text-base font-black text-slate-955 hover:text-[#E53935] transition-colors break-all">
                                     <?php echo esc_html( nr_setting( 'email' ) ); ?>
                                 </a>
