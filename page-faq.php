@@ -20,7 +20,7 @@ get_header(); ?>
             
             <div class="lg:col-span-12 text-center space-y-5">
               <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight">
-                Manchester Removals FAQs
+                <?php echo esc_html( nr_page_h1( 'Manchester Removals FAQs' ) ); ?>
               </h1>
               <p class="mt-4 text-slate-600 text-sm sm:text-base font-semibold max-w-3xl leading-relaxed m-0 mx-auto">
                 Got a question about booking your Manchester house move, our comprehensive packing services, transit insurance coverage, or office removals schedules? Find clear, expert answers compiled by our operational team.

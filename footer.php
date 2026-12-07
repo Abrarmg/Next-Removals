@@ -80,11 +80,7 @@
                         <span class="text-[9px] font-mono font-black text-slate-500 block uppercase tracking-wider">Coverage Areas</span>
                         <nav class="flex flex-col gap-2.5 text-xs font-bold uppercase tracking-wider">
                             <a href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Service Areas</a>
-                            <a href="<?php echo esc_url( home_url( '/house-removals-salford/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Salford Removals</a>
-                            <a href="<?php echo esc_url( home_url( '/house-removals-stockport/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Stockport Removals</a>
-                            <a href="<?php echo esc_url( home_url( '/house-removals-altrincham/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Altrincham Removals</a>
-                            <a href="<?php echo esc_url( home_url( '/house-removals-bolton/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Bolton Removals</a>
-                            <a href="<?php echo esc_url( home_url( '/house-removals-oldham/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Oldham Removals</a>
+                            <?php get_template_part( 'partials/areas-we-cover', null, array( 'variant' => 'footer' ) ); // every area page, automatically ?>
                             <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">Our Blog</a>
                             <a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>" class="text-slate-500 hover:text-[#E53935] transition-colors w-fit">FAQ's</a>
                         </nav>

@@ -21,7 +21,7 @@ get_header(); ?>
                 Who We Are
               </p>
               <h1 class="text-display text-3xl sm:text-4xl md:text-[44px] font-black tracking-tight text-slate-950 uppercase mt-4 leading-none">
-                About <?php echo esc_html( nr_business_name() ); ?>
+                <?php echo esc_html( nr_page_h1( 'About ' . nr_business_name() ) ); ?>
               </h1>
               <p class="text-sm font-semibold text-slate-500 mt-2">
                 Manchester's Trusted Local Family Movers

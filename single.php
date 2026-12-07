@@ -209,6 +209,27 @@ get_header(); ?>
                         </form>
                     </div>
 
+                    <?php
+                    // "Book this service": the service or area page chosen in this post's sidebar box.
+                    $nr_cta_page = function_exists( 'nr_post_cta_page' ) ? nr_post_cta_page() : 0;
+                    if ( $nr_cta_page ) :
+                        $nr_cta_label = get_the_title( $nr_cta_page );
+                        if ( function_exists( 'nr_is_area_page' ) && nr_is_area_page( $nr_cta_page ) && '' !== nr_area( 'h1', $nr_cta_page ) ) {
+                            $nr_cta_label = nr_area( 'h1', $nr_cta_page );
+                        } elseif ( function_exists( 'nr_is_service_page' ) && nr_is_service_page( $nr_cta_page ) && '' !== nr_service( 'h1', $nr_cta_page ) ) {
+                            $nr_cta_label = nr_service( 'h1', $nr_cta_page );
+                        }
+                        ?>
+                        <div class="p-6 rounded-3xl border-2 border-[#E53935] bg-red-50 space-y-3 text-left">
+                            <h2 class="text-xs font-mono font-black text-[#C62828] uppercase tracking-wider m-0">Book this service</h2>
+                            <p class="text-sm font-black text-slate-950 m-0 leading-snug"><?php echo esc_html( $nr_cta_label ); ?></p>
+                            <a href="<?php echo esc_url( get_permalink( $nr_cta_page ) ); ?>" class="inline-flex items-center gap-1.5 rounded-full bg-[#C62828] hover:bg-slate-950 text-white text-[10px] font-black uppercase tracking-widest py-3 px-5 transition-all">
+                                <span><?php echo esc_html( 'See ' . $nr_cta_label ); ?></span>
+                                <i data-lucide="arrow-right" class="h-3 w-3" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    <?php endif; ?>
+
                     <!-- Quote CTA Widget -->
                     <div class="p-6 rounded-3xl border-2 border-slate-950 bg-slate-950 text-white space-y-4 text-left relative overflow-hidden">
                         <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,57,53,0.15),transparent_50%)] pointer-events-none"></div>

@@ -61,7 +61,7 @@ $nr_money = function ( $value ) {
                     <div class="lg:col-span-5">
                         <div class="overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 shadow-lg">
                             <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-zinc-100">
-                                <?php the_post_thumbnail( 'full', array( 'class' => 'w-full h-full object-cover', 'sizes' => nr_image_sizes( 'half' ), 'loading' => 'lazy' ) ); ?>
+                                <?php the_post_thumbnail( 'full', array( 'class' => 'w-full h-full object-cover', 'sizes' => nr_image_sizes( 'half' ), 'loading' => 'eager' ) ); // near the top: never lazy ?>
                             </div>
                         </div>
                     </div>
@@ -153,6 +153,13 @@ $nr_money = function ( $value ) {
                         <iframe src="<?php echo esc_url( $nr_d['map_embed'] ); ?>" title="<?php echo esc_attr( 'Map of ' . $nr_area ); ?>" class="w-full h-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                     </div>
                 <?php endif; ?>
+            </section>
+        <?php endif; ?>
+
+        <?php if ( '' !== trim( (string) get_post_field( 'post_content' ) ) ) : ?>
+            <!-- Local sections from the page editor (e.g. "House removals in Lostock") -->
+            <section class="nr-area-prose max-w-4xl space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed font-semibold">
+                <?php the_content(); ?>
             </section>
         <?php endif; ?>
 

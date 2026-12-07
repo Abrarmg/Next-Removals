@@ -24,7 +24,7 @@ get_header(); ?>
                 <p>Greater Manchester Coverage Network</p>
               </div>
               <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight">
-                Areas We Cover in Greater Manchester
+                <?php echo esc_html( nr_page_h1( 'Areas We Cover in Greater Manchester' ) ); ?>
               </h1>
               <p class="mt-4 text-slate-600 text-sm sm:text-base font-semibold max-w-2xl leading-relaxed m-0">
                 We carry out professional house removals, office relocations, and man and van services across the whole of Greater Manchester and beyond. Check your area below to see our local crews in action.

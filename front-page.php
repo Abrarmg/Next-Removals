@@ -22,8 +22,13 @@ get_header(); ?>
                 <div class="space-y-8 lg:col-span-7">
                     <div class="space-y-4">
                         <h1 class="hero-h1 text-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.08] uppercase">
-                            Removals Company<br class="sm:block hidden" />
-                            Manchester<span class="text-[#E53935] inline-block ml-0.5 select-none">.</span>
+                            <?php $nr_front_h1 = nr_page_h1( '' ); ?>
+                            <?php if ( '' !== $nr_front_h1 ) : // H1 set in Pages > Home > Page Heading ?>
+                                <?php echo esc_html( $nr_front_h1 ); ?>
+                            <?php else : ?>
+                                Removals Company<br class="sm:block hidden" />
+                                Manchester<span class="text-[#E53935] inline-block ml-0.5 select-none">.</span>
+                            <?php endif; ?>
                         </h1>
                         <div class="h-1.5 w-16 bg-[#E53935]"></div>
                         <h2 class="hero-subheadline text-lg sm:text-xl md:text-2xl font-bold text-slate-200 tracking-tight">
@@ -408,19 +413,24 @@ get_header(); ?>
                         Select your area to check coverage and request a quote:
                     </p>
                     
-                    <div class="flex flex-wrap justify-center gap-2.5 max-w-3xl mx-auto">
+                    <?php get_template_part( 'partials/areas-we-cover', null, array( 'variant' => 'pills' ) ); // every area page, automatically ?>
+
+                    <div class="flex flex-wrap justify-center gap-2.5 max-w-3xl mx-auto mt-2.5">
                         <?php
-                        $badge_areas = array(
-                            'Manchester', 'Salford', 'Stockport', 'Trafford', 'Oldham',
-                            'Bolton', 'Rochdale', 'Bury', 'Wigan', 'Tameside',
-                            'Altrincham', 'Preston', 'Liverpool'
-                        );
-                        foreach ($badge_areas as $area) : ?>
+                        // Other places we cover that have no page of their own yet (a page
+                        // at /house-removals-{name}/ hides its badge; it is listed above).
+                        $badge_areas = array( 'Manchester', 'Trafford', 'Rochdale', 'Bury', 'Wigan', 'Tameside', 'Preston', 'Liverpool' );
+                        foreach ( $badge_areas as $area ) :
+                            if ( get_page_by_path( 'house-removals-' . sanitize_title( $area ) ) ) {
+                                continue;
+                            }
+                            ?>
                             <button
+                                type="button"
                                 class="quote-trigger-btn inline-flex items-center gap-1.5 rounded-full bg-zinc-50 px-4 py-2.5 text-xs font-bold text-slate-700 border border-zinc-200 hover:border-[#E53935] hover:text-white hover:bg-[#E53935] transition-all cursor-pointer hover:scale-[1.01]"
                             >
                                 <i data-lucide="map-pin" class="h-3 w-3 text-[#E53935] shrink-0"></i>
-                                <span><?php echo esc_html($area); ?></span>
+                                <span><?php echo esc_html( $area ); ?></span>
                             </button>
                         <?php endforeach; ?>
                     </div>
@@ -537,6 +547,19 @@ get_header(); ?>
     ) );
     ?>
 
+    <?php
+    // Editable homepage section: the Home page's main editor content (e.g. the
+    // Manchester house removals copy). Hidden while the editor is empty.
+    $nr_front_content = trim( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+    if ( '' !== $nr_front_content ) :
+        ?>
+        <section id="manchester-removals" class="py-20 md:py-28 bg-white border-t border-zinc-200 scroll-mt-32">
+            <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 nr-area-prose space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed font-semibold">
+                <?php echo apply_filters( 'the_content', $nr_front_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- post content, filtered by WordPress ?>
+            </div>
+        </section>
+    <?php endif; ?>
+
     <!-- FAQs Section -->
     <section id="faqs" class="py-20 md:py-28 bg-[#fcfdfd] border-t border-zinc-200 scroll-mt-32 overflow-hidden">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -548,14 +571,15 @@ get_header(); ?>
 
             <div class="space-y-4">
                 <?php
-                get_template_part( 'partials/faq', null, array( 'items' => array(
+                // Pages > Home > Page Heading > Homepage FAQs replaces these defaults when filled in.
+                get_template_part( 'partials/faq', null, array( 'items' => nr_home_faqs( array(
                     array( 'q' => 'How do I get a fixed price for my move?', 'a' => 'Send us your move details using the quote form, or call or WhatsApp us. We check your property size, access and any packing you need, then give you one fixed written price, so there are no hidden charges and no surprises on the day.' ),
                     array( 'q' => 'Do you provide a packing service?', 'a' => 'Yes. Our team can pack your full home or just the rooms you\'d rather not deal with yourself. We use proper removal boxes, bubble wrap, and packing paper to make sure everything arrives safely. Just let us know when you get in touch and we\'ll include it in your quote.' ),
                     array( 'q' => 'Can you move us same day?', 'a' => 'In many cases, yes. We offer same day removals across Manchester when our schedule allows. The sooner you call, the better your chances of getting a slot. We\'d recommend calling before midday for same day bookings.' ),
                     array( 'q' => 'Are you fully insured?', 'a' => 'Yes. ' . esc_html( nr_business_name() ) . ' is fully insured, so your belongings are covered throughout the move. We carry goods in transit insurance and public liability cover on every job.' ),
                     array( 'q' => 'Do you cover areas outside Manchester?', 'a' => 'We cover all of Greater Manchester including Salford, Stockport, Oldham, Bolton, Rochdale, Bury, Wigan, Tameside, Altrincham, and Trafford. We also carry out moves to and from Preston, Liverpool, and other parts of the North West.' ),
                     array( 'q' => 'What happens if something gets damaged?', 'a' => 'It rarely happens because we take great care with every move. But if it does, our insurance covers it. We\'ll sort it out without fuss.' ),
-                ) ) );
+                ) ) ) );
                 ?>
             </div>
 

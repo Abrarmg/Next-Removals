@@ -16,7 +16,7 @@ get_header(); ?>
                 <p>Get In Touch With <?php echo esc_html( nr_business_name() ); ?></p>
             </div>
             <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight m-0 leading-tight">
-                Contact Next Removals Manchester
+                <?php echo esc_html( nr_page_h1( 'Contact Next Removals Manchester' ) ); ?>
             </h1>
             <p class="mt-4 text-slate-650 text-sm sm:text-base font-semibold max-w-3xl leading-relaxed m-0 mx-auto font-sans">
                 Have a bespoke removals requirement, an office relocation enquiry, or need to discuss an upcoming move? Our team is available 7 days a week to support you.

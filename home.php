@@ -24,7 +24,7 @@ get_header(); ?>
                 } elseif ( is_author() ) {
                     echo 'AUTHOR: ' . get_the_author();
                 } else {
-                    echo esc_html( 'Moving Tips & Advice' );
+                    echo esc_html( nr_page_h1( 'Moving Tips & Advice', (int) get_option( 'page_for_posts' ) ) );
                 }
                 ?>
             </h1>
@@ -139,104 +139,8 @@ get_header(); ?>
                 </div>
 
             <?php else : ?>
-                <!-- Fallback premium layout in case of zero database posts -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left font-sans" id="fallback-posts-grid">
-                    <!-- Static post 1 -->
-                    <article class="group flex flex-col justify-between border border-zinc-200 bg-white rounded-2xl overflow-hidden shadow-xs hover:border-[#E53935] hover:shadow-lg transition-all duration-250 h-full">
-                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
-                            <?php echo nr_image( 'couple-packing', array( 'class' => 'w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105', 'sizes' => 'card' ) ); ?>
-                            <span class="absolute top-4 left-4 bg-slate-950 text-white text-[9px] font-mono font-black uppercase tracking-wider px-2.5 py-1 rounded-full">MOVING GUIDES</span>
-                        </div>
-                        <div class="p-6 flex flex-col flex-1 justify-between gap-6">
-                            <div class="space-y-3">
-                                <div class="flex items-center gap-4 text-[10px] font-mono font-bold text-slate-400 uppercase">
-                                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="h-3 w-3 text-[#E53935]"></i>May 28, 2026</span>
-                                    <span class="flex items-center gap-1"><i data-lucide="clock" class="h-3 w-3 text-[#E53935]"></i>6 min read</span>
-                                </div>
-                                <h2 class="text-lg font-black text-slate-955 uppercase tracking-tight leading-snug group-hover:text-[#E53935] transition-colors">
-                                    The Ultimate Manchester Moving Checklist: 2 Weeks to Moving Day
-                                </h2>
-                                <p class="text-slate-650 text-xs sm:text-sm leading-relaxed font-semibold">
-                                    Relocating to or within Manchester? This week-by-week timeline ensures absolutely zero packing emergencies, parking permit fines, or missed utilities.
-                                </p>
-                            </div>
-                            <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                                <span class="flex items-center gap-2">
-                                    <span class="h-6 w-6 rounded-full bg-zinc-200 flex items-center justify-center text-[10px] font-mono font-black text-slate-700">D</span>
-                                    <span class="text-[10px] font-bold text-slate-700 uppercase">David Henderson</span>
-                                </span>
-                                <a href="<?php echo esc_url(home_url('/manchester-moving-checklist-guide/')); ?>" class="group/btnLink inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#E53935]">
-                                    <span>Read post<span class="sr-only">: The Ultimate Manchester Moving Checklist: 2 Weeks to Moving Day</span></span>
-                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Static post 2 -->
-                    <article class="group flex flex-col justify-between border border-zinc-200 bg-white rounded-2xl overflow-hidden shadow-xs hover:border-[#E53935] hover:shadow-lg transition-all duration-250 h-full">
-                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
-                            <?php echo nr_image( 'van-driver', array( 'class' => 'w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105', 'sizes' => 'card' ) ); ?>
-                            <span class="absolute top-4 left-4 bg-slate-950 text-white text-[9px] font-mono font-black uppercase tracking-wider px-2.5 py-1 rounded-full">PACKING HACKS</span>
-                        </div>
-                        <div class="p-6 flex flex-col flex-1 justify-between gap-6">
-                            <div class="space-y-3">
-                                <div class="flex items-center gap-4 text-[10px] font-mono font-bold text-slate-400 uppercase">
-                                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="h-3 w-3 text-[#E53935]"></i>May 25, 2026</span>
-                                    <span class="flex items-center gap-1"><i data-lucide="clock" class="h-3 w-3 text-[#E53935]"></i>4 min read</span>
-                                </div>
-                                <h2 class="text-lg font-black text-slate-955 uppercase tracking-tight leading-snug group-hover:text-[#E53935] transition-colors">
-                                    5 Clever Packing Secrets to Cut Your Relocation Time in Half
-                                </h2>
-                                <p class="text-slate-655 text-xs sm:text-sm leading-relaxed font-semibold">
-                                    Learn how professional packers protect delicate chinaware, wrap bulky wardrobes, and speed up the loading sequence using everyday household assets.
-                                </p>
-                            </div>
-                            <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                                <span class="flex items-center gap-2">
-                                    <span class="h-6 w-6 rounded-full bg-zinc-200 flex items-center justify-center text-[10px] font-mono font-black text-slate-700">S</span>
-                                    <span class="text-[10px] font-bold text-slate-700 uppercase">Sarah Jenkins</span>
-                                </span>
-                                <a href="<?php echo esc_url(home_url('/clever-packing-secrets-relocation-hacks/')); ?>" class="group/btnLink inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#E53935]">
-                                    <span>Read post<span class="sr-only">: 5 Clever Packing Secrets to Cut Your Relocation Time in Half</span></span>
-                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Static post 3 -->
-                    <article class="group flex flex-col justify-between border border-zinc-200 bg-white rounded-2xl overflow-hidden shadow-xs hover:border-[#E53935] hover:shadow-lg transition-all duration-250 h-full">
-                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
-                            <?php echo nr_image( 'couple-unloading-van', array( 'class' => 'w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105', 'sizes' => 'card' ) ); ?>
-                            <span class="absolute top-4 left-4 bg-slate-950 text-white text-[9px] font-mono font-black uppercase tracking-wider px-2.5 py-1 rounded-full">MANCHESTER INSIGHTS</span>
-                        </div>
-                        <div class="p-6 flex flex-col flex-1 justify-between gap-6">
-                            <div class="space-y-3">
-                                <div class="flex items-center gap-4 text-[10px] font-mono font-bold text-slate-400 uppercase">
-                                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="h-3 w-3 text-[#E53935]"></i>May 22, 2026</span>
-                                    <span class="flex items-center gap-1"><i data-lucide="clock" class="h-3 w-3 text-[#E53935]"></i>5 min read</span>
-                                </div>
-                                <h2 class="text-lg font-black text-slate-955 uppercase tracking-tight leading-snug group-hover:text-[#E53935] transition-colors">
-                                    Moving to Manchester: The 2026 Neighborhood Guide
-                                </h2>
-                                <p class="text-slate-655 text-xs sm:text-sm leading-relaxed font-semibold">
-                                    From the trendy streets of Ancoats and the Northern Quarter to the leafier suburbs of Didsbury and Altrincham, find your perfect Manchester postcode.
-                                </p>
-                            </div>
-                            <div class="pt-4 border-t border-zinc-200 flex items-center justify-between">
-                                <span class="flex items-center gap-2">
-                                    <span class="h-6 w-6 rounded-full bg-zinc-200 flex items-center justify-center text-[10px] font-mono font-black text-slate-700">M</span>
-                                    <span class="text-[10px] font-bold text-slate-700 uppercase">Marcus Cole</span>
-                                </span>
-                                <a href="<?php echo esc_url(home_url('/manchester-neighborhood-moving-guide/')); ?>" class="group/btnLink inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-[#E53935]">
-                                    <span>Read post<span class="sr-only">: Moving to Manchester: The 2026 Neighborhood Guide</span></span>
-                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btnLink:translate-x-1"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <!-- No posts yet -->
+                <p class="text-center text-sm font-semibold text-slate-600">New moving guides are on the way. In the meantime, <a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>" class="text-[#C62828] underline">read our removals FAQs</a>.</p>
             <?php endif; ?>
 
         </div>

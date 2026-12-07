@@ -30,6 +30,9 @@ require_once get_template_directory() . '/inc/mobile-bar.php';
 // Appearance > Theme Setup: runs scripts/ (image import, page migrations, menu) from WP admin.
 require_once get_template_directory() . '/inc/setup.php';
 
+// Editable H1s, homepage FAQs and the blog post "Book this service" link.
+require_once get_template_directory() . '/inc/page-fields.php';
+
 if ( ! function_exists( 'next_removals_setup' ) ) {
     function next_removals_setup() {
         // Dynamic title tag support
@@ -72,13 +75,21 @@ add_action( 'after_setup_theme', 'next_removals_setup' );
  * are managed by Rank Math. The theme must not print its own; it only declares
  * title-tag support above and calls wp_head() once in header.php.
  *
- * Remove the WordPress core users sitemap (wp-sitemap-users-1.xml) so author
- * archives are not advertised to search engines.
+ * Sitemaps: Rank Math's sitemap_index.xml is the only sitemap. The WordPress
+ * core sitemap (wp-sitemap.xml) is switched off so Google is not given a
+ * duplicate, and robots.txt (when WordPress generates it) advertises only
+ * sitemap_index.xml.
  */
-function nr_disable_users_sitemap( $provider, $name ) {
-    return 'users' === $name ? false : $provider;
+add_filter( 'wp_sitemaps_enabled', '__return_false' );
+
+function nr_robots_txt_sitemap( $output, $public ) {
+    if ( ! $public ) {
+        return $output;
+    }
+    $output = preg_replace( '/^\s*Sitemap:.*$\R?/mi', '', (string) $output );
+    return rtrim( $output ) . "\n\nSitemap: " . esc_url_raw( home_url( '/sitemap_index.xml' ) ) . "\n";
 }
-add_filter( 'wp_sitemaps_add_provider', 'nr_disable_users_sitemap', 10, 2 );
+add_filter( 'robots_txt', 'nr_robots_txt_sitemap', 999, 2 );
 
 /**
  * Enqueue scripts and styles.
