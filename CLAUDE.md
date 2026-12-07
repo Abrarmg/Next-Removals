@@ -37,6 +37,7 @@ Custom WordPress theme for **nextremovals.com**, a removals company in Mancheste
 - `assets/js/tracking.js` (every page): first-touch attribution, phone/WhatsApp click events, sticky mobile bar.
 - `assets/js/quote-form.js`: enqueued by `partials/quote-form.php`, so only on pages that show the form.
 - `assets/js/gallery.js` (front page) and `assets/js/filters.js` (Service Areas and FAQ pages).
+- `assets/js/hero-sequence.js` (front page): scroll-linked van sequence in `partials/hero-sequence.php`; frames in `assets/sequence/van/{lg,sm}`. It creates the canvas and loads frames only after the first scroll/interaction (keeps Lighthouse TBT at 0). Exclude it from WP Rocket's Delay JS.
 
 **CSS** (build step: `npm install` once, then `npm run build`)
 - `assets/css/style.css` is the ONLY stylesheet and is generated: purged Tailwind v4 from `assets/css/src/tailwind.css`, plus `assets/css/src/base.css` (self-hosted `@font-face` rules and metric-matched fallback fonts) plus the theme's `style.css`. Never edit it by hand.
