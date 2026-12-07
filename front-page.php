@@ -7,28 +7,47 @@
 get_header(); ?>
 
 <main class="flex-1 w-full">
-    <?php get_template_part( 'partials/hero-sequence' ); // scroll-linked van sequence (H1 lives here) ?>
-
-    <section id="quote-section" class="relative overflow-hidden py-16 md:py-24 text-white bg-slate-950 border-b border-slate-900">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(229,57,53,0.06),transparent_60%)] pointer-events-none" aria-hidden="true"></div>
+    <section id="home" class="relative overflow-hidden py-20 text-white md:py-28 bg-slate-950 border-b border-slate-900">
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <?php echo nr_image( 'hero', array( 'class' => 'hero-bg-img absolute inset-0 h-full w-full object-cover pointer-events-none opacity-90', 'sizes' => 'hero', 'hero' => true ) ); ?>
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/50 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/10 via-transparent to-slate-950 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(229,57,53,0.06),transparent_60%)] pointer-events-none"></div>
+        </div>
 
         <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+                
+                <!-- Left Column -->
+                <div class="space-y-8 lg:col-span-7">
+                    <div class="space-y-4">
+                        <h1 class="hero-h1 text-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.08] uppercase">
+                            Removals Company<br class="sm:block hidden" />
+                            Manchester<span class="text-[#E53935] inline-block ml-0.5 select-none">.</span>
+                        </h1>
+                        <div class="h-1.5 w-16 bg-[#E53935]"></div>
+                        <h2 class="hero-subheadline text-lg sm:text-xl md:text-2xl font-bold text-slate-200 tracking-tight">
+                            Professional & Reliable Moving Company
+                        </h2>
+                    </div>
 
-                <div class="space-y-6 lg:col-span-6">
-                    <h2 class="text-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-[1.08] uppercase">
-                        Professional &amp; Reliable Moving Company
-                    </h2>
-                    <div class="h-1.5 w-16 bg-[#E53935]"></div>
                     <p class="max-w-xl text-sm sm:text-base leading-relaxed font-semibold text-slate-300">
                         Fast, stress-free house and business relocations across Greater Manchester. Fully insured, fixed-price and on-time service from your trusted local removal experts.
                     </p>
-                    <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-700 px-8 py-[14px] text-xs font-black uppercase tracking-widest text-white hover:bg-white hover:text-slate-950 transition-all duration-200">
-                        <i data-lucide="phone" class="h-4 w-4 shrink-0"></i>
-                        <span>Call Us</span>
-                    </a>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button class="hero-cta-btn quote-trigger-btn group/btnQuote relative inline-flex items-center justify-center gap-2 rounded-full bg-[#E53935] px-8 py-4 text-xs font-black uppercase tracking-widest text-white shadow-sm transition-all duration-200 hover:bg-[#c62828] hover:scale-[1.01] active:scale-[0.99] cursor-pointer">
+                            <span>Get Free Quote</span>
+                            <span class="absolute bottom-0 left-0 h-0.5 w-0 bg-white transition-all duration-300 group-hover/btnQuote:w-full"></span>
+                        </button>
+                        <a href="<?php echo esc_url( nr_tel_url() ); ?>" class="hero-cta-btn group/btnCall inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-700 px-8 py-[14px] text-xs font-black uppercase tracking-widest text-white hover:bg-white hover:text-slate-950 transition-all duration-200 cursor-pointer">
+                            <i data-lucide="phone" class="h-4 w-4 shrink-0 transition-transform group-hover/btnCall:scale-110"></i>
+                            <span>Call Us</span>
+                        </a>
+                    </div>
                 </div>
 
+                <!-- Right Column: Hero Estimate Form -->
                 <div class="lg:col-span-5 lg:col-start-8" id="quote-widget-box">
                     <?php get_template_part( 'partials/trust-strip', null, array( 'variant' => 'dark' ) ); ?>
                     <?php get_template_part( 'partials/quote-form', null, array( 'wrap' => 'none', 'heading_level' => 'h2' ) ); ?>

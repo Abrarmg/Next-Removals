@@ -114,9 +114,7 @@ function next_removals_scripts() {
     wp_register_script( 'nr-quote-form', $uri . '/assets/js/quote-form.js', array( 'nr-tracking' ), nr_asset_version( 'assets/js/quote-form.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 
     if ( is_front_page() ) {
-        wp_enqueue_script( 'nr-gallery', $uri . '/assets/js/gallery.js', array( 'next-removals-main-script' ), nr_asset_version( 'assets/js/gallery.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );        // Hero scroll sequence (partials/hero-sequence.php). In the head so it starts early;
-        // it only loads frames after the page has loaded.
-        wp_enqueue_script( 'nr-hero-sequence', $uri . '/assets/js/hero-sequence.js', array(), nr_asset_version( 'assets/js/hero-sequence.js' ), $defer );
+        wp_enqueue_script( 'nr-gallery', $uri . '/assets/js/gallery.js', array( 'next-removals-main-script' ), nr_asset_version( 'assets/js/gallery.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
     }
     if ( is_page( array( 'service-areas', 'faq' ) ) ) {
         wp_enqueue_script( 'nr-filters', $uri . '/assets/js/filters.js', array(), nr_asset_version( 'assets/js/filters.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
@@ -139,8 +137,7 @@ add_action( 'wp_enqueue_scripts', 'next_removals_scripts' );
  * Preloads, printed right after <meta charset> (wp_head priority 1):
  * - the main font file: Poppins 600 (font-semibold), the weight with the most
  *   above-the-fold text on mobile on the homepage and area pages;
- * - the page's hero image (homepage: first frame of the scroll sequence;
- *   service pages: featured image), with
+ * - the page's hero image (homepage hero, service-page featured image), with
  *   the same srcset/sizes as the <img> so the browser fetches one file.
  */
 function nr_preload_assets() {
@@ -150,15 +147,9 @@ function nr_preload_assets() {
     );
 
     $id = 0;
-    if ( is_front_page() ) {
-        // First frame of the hero sequence (the <img> in partials/hero-sequence.php).
-        $seq = get_template_directory_uri() . '/assets/sequence/van';
-        printf(
-            '<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="100vw" fetchpriority="high">' . "\n",
-            esc_url( $seq . '/lg/frame-001.webp' ),
-            esc_attr( $seq . '/sm/frame-001.webp 600w, ' . $seq . '/lg/frame-001.webp 800w' )
-        );
-        return;
+    if ( is_front_page() && function_exists( 'nr_image_id' ) ) {
+        $id = nr_image_id( 'hero' );
+        $sizes = nr_image_sizes( 'hero' );
     } elseif ( is_page() && defined( 'NR_SERVICE_TEMPLATE' ) && is_page_template( NR_SERVICE_TEMPLATE ) && has_post_thumbnail() ) {
         $id = get_post_thumbnail_id();
         $sizes = nr_image_sizes( 'half' );   // same as templates/service-page.php
